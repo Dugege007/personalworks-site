@@ -7873,6 +7873,54 @@
       "stageRel": "心得（notes）/20261203_205600/.site-ready/images/cpm_demo.webp",
       "status": "published",
       "sourceStageRel": "心得（notes）/20261203_205600/images/cpm_demo.png"
+    },
+    {
+      "object": "notes/n-20261208-205600/images/shadow_mapping_bias_compare.webp",
+      "stageRel": "心得（notes）/20261208_205600/.site-ready/images/shadow_mapping_bias_compare.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261208_205600/images/shadow_mapping_bias_compare.png"
+    },
+    {
+      "object": "notes/n-20261208-205600/images/shadow_mapping_demo.webp",
+      "stageRel": "心得（notes）/20261208_205600/.site-ready/images/shadow_mapping_demo.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261208_205600/images/shadow_mapping_demo.png"
+    },
+    {
+      "object": "notes/n-20261210-205600/images/dixon_coles_demo.webp",
+      "stageRel": "心得（notes）/20261210_205600/.site-ready/images/dixon_coles_demo.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261210_205600/images/dixon_coles_demo.png"
+    },
+    {
+      "object": "notes/n-20261210-205600/images/dixon_coles_time_decay.webp",
+      "stageRel": "心得（notes）/20261210_205600/.site-ready/images/dixon_coles_time_decay.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261210_205600/images/dixon_coles_time_decay.png"
+    },
+    {
+      "object": "notes/n-20261215-205600/images/bootstrap_ci_demo.webp",
+      "stageRel": "心得（notes）/20261215_205600/.site-ready/images/bootstrap_ci_demo.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261215_205600/images/bootstrap_ci_demo.png"
+    },
+    {
+      "object": "notes/n-20261215-205600/images/bootstrap_ci_groups_coverage.webp",
+      "stageRel": "心得（notes）/20261215_205600/.site-ready/images/bootstrap_ci_groups_coverage.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261215_205600/images/bootstrap_ci_groups_coverage.png"
+    },
+    {
+      "object": "notes/n-20261217-205600/images/bvh_scene_compare.webp",
+      "stageRel": "心得（notes）/20261217_205600/.site-ready/images/bvh_scene_compare.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261217_205600/images/bvh_scene_compare.png"
+    },
+    {
+      "object": "notes/n-20261217-205600/images/bvh_toy_tree.webp",
+      "stageRel": "心得（notes）/20261217_205600/.site-ready/images/bvh_toy_tree.webp",
+      "status": "published",
+      "sourceStageRel": "心得（notes）/20261217_205600/images/bvh_toy_tree.png"
     }
   ]
 }
