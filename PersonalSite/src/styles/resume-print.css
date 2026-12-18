@@ -1,0 +1,429 @@
+/* 一页 A4 投递稿。边距只放在 @page，避免和 Playwright margin 叠成两页。 */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 13mm 12mm 13mm;
+}
+
+html[data-resume-print],
+html[data-resume-print] body,
+html[data-resume-print] #root {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  background: #e6e6e6;
+  color: #1a1c1f;
+}
+
+.resume-print-bar {
+  display: flex;
+  justify-content: flex-end;
+  width: 210mm;
+  max-width: calc(100% - 24px);
+  margin: 16px auto 0;
+}
+
+.resume-print-download {
+  border: 1px solid #1a3e72;
+  background: #fff;
+  color: #1a3e72;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+html[data-resume-print] #boot-gate,
+html[data-resume-print] .grain,
+html[data-resume-print] .stage,
+html[data-resume-print] .header {
+  display: none !important;
+}
+
+.resume-print {
+  box-sizing: border-box;
+  margin: 0;
+  color: #1a1c1f;
+  background: #fff;
+  font-family: "Noto Sans SC", "Noto Sans CJK SC", "Noto Sans CJK", "Source Han Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: 0;
+  --lh-intro: 1.68;
+  --lh-story: 1.74;
+  --lh-body: 1.52;
+  --gap-block: 4mm;
+  --gap-job: 2.8mm;
+  --gap-skill: 2.4mm;
+  --size-h2: 13pt;
+  --size-role: 11.5pt;
+}
+
+.resume-print * {
+  box-sizing: border-box;
+}
+
+.resume-print h1,
+.resume-print h2,
+.resume-print p,
+.resume-print ul,
+.resume-print ol {
+  margin: 0;
+}
+
+.resume-print a {
+  color: #1a3e72;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.resume-print a.is-short {
+  white-space: nowrap;
+}
+
+.resume-print-header {
+  padding-bottom: 4mm;
+  border-bottom: 0.4mm solid #1a1c1f;
+}
+
+.resume-print-id {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+.resume-print-name {
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.resume-print-en {
+  margin: 0;
+  color: #3a4046;
+  font-size: 10.5pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.resume-print .resume-print-role {
+  margin-top: 3.2mm;
+  max-width: none;
+  font-size: 12.5pt;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.resume-print .resume-print-contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2mm 8mm;
+  margin-top: 3.84mm;
+  padding: 0;
+  list-style: none;
+  color: #2a2e33;
+  font-size: 9.5pt;
+}
+
+.resume-print-kicker {
+  margin-right: 1.2mm;
+  color: #5c636b;
+}
+
+.resume-print-site {
+  margin-top: 1.2mm;
+  font-size: 9pt;
+}
+
+.resume-print-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 8mm;
+  align-items: start;
+}
+
+.resume-print-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 8mm;
+  margin-top: var(--gap-block);
+  align-items: start;
+}
+
+.resume-print-edu {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.resume-print-notes-block {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.resume-print-foot-main {
+  display: contents;
+}
+
+.resume-print-foot > .resume-print-block,
+.resume-print-foot > div > .resume-print-block:first-child {
+  margin-top: 0;
+}
+
+.resume-print-block {
+  margin-top: var(--gap-block);
+}
+
+.resume-print-block h2,
+.resume-print-subhead {
+  margin: 0 0 2.2mm;
+  padding-bottom: 0.8mm;
+  border-bottom: 0.25mm solid #c5c8cc;
+  font-size: var(--size-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.resume-print-subhead {
+  margin-top: 2mm;
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: 10.5pt;
+  letter-spacing: 0.08em;
+}
+
+.resume-print-jobs,
+.resume-print-skills,
+.resume-print-schools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-print-jobs,
+.resume-print-schools {
+  display: grid;
+  gap: var(--gap-job);
+}
+
+.resume-print-job-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.resume-print-job-head strong {
+  font-size: var(--size-role);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.resume-print-job-head time {
+  flex: 0 0 auto;
+  color: #3a4046;
+  font-size: 9pt;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.resume-print-org {
+  margin-top: 0.3mm;
+  color: #2a2e33;
+  font-size: 9.5pt;
+}
+
+.resume-print-body,
+.resume-print-line,
+.resume-print-more,
+.resume-print-skills li {
+  color: #1f2328;
+  font-size: 10.5pt;
+  line-height: var(--lh-body);
+  white-space: pre-line;
+}
+
+.resume-print-body {
+  margin-top: 0.8mm;
+}
+
+.resume-print-skillbox {
+  counter-reset: skill;
+}
+
+.resume-print-skills {
+  display: grid;
+  gap: var(--gap-skill);
+  list-style: none;
+}
+
+.resume-print-skills li {
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+  counter-increment: skill;
+}
+
+.resume-print-skills li::before {
+  content: counter(skill) ". ";
+}
+
+.resume-print-skills strong {
+  font-weight: 700;
+}
+
+.resume-print-more {
+  margin-top: 1.4mm;
+}
+
+.resume-print-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 4mm;
+  row-gap: var(--gap-skill);
+}
+
+.resume-print-notes li {
+  font-size: 10.5pt;
+  line-height: var(--lh-body);
+}
+
+.resume-print[data-density="1"] .resume-print-foot {
+  margin-top: 3.2mm;
+}
+
+.resume-print[data-density="2"] .resume-print-foot,
+.resume-print[data-density="3"] .resume-print-foot {
+  margin-top: 2.2mm;
+}
+
+@media screen {
+  .resume-print {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 12px auto;
+    padding: 12mm 13mm;
+    box-shadow: 0 10px 28px rgba(22, 24, 28, 0.12);
+  }
+}
+
+@media print {
+  .resume-print-bar {
+    display: none !important;
+  }
+
+  html[data-resume-print],
+  html[data-resume-print] body,
+  html[data-resume-print] #root {
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .resume-print {
+    /* 与 @page 左右 13mm 对齐，避免按窗口宽度把行高量短。 */
+    width: 184mm;
+    max-width: 184mm;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+/* 放不下整页时逐档收同一套节奏，不单独压某一栏。密度 0 用上面的默认值。 */
+
+.resume-print[data-density="1"] {
+  --lh-intro: 1.5;
+  --lh-story: 1.55;
+  --lh-body: 1.4;
+  --gap-block: 3.2mm;
+  --gap-job: 2.2mm;
+  --gap-skill: 1.8mm;
+}
+
+.resume-print[data-density="1"] .resume-print-header {
+  padding-bottom: 2.6mm;
+}
+
+.resume-print[data-density="2"],
+.resume-print[data-density="3"] {
+  font-size: 10.5pt;
+  --lh-intro: 1.38;
+  --lh-story: 1.42;
+  --lh-body: 1.28;
+  --gap-block: 2.4mm;
+  --gap-job: 1.8mm;
+  --gap-skill: 1.2mm;
+  --size-h2: 12pt;
+  --size-role: 11pt;
+}
+
+.resume-print[data-density="2"] .resume-print-header,
+.resume-print[data-density="3"] .resume-print-header {
+  padding-bottom: 2mm;
+}
+
+.resume-print[data-density="2"] .resume-print-split,
+.resume-print[data-density="3"] .resume-print-split,
+.resume-print[data-density="2"] .resume-print-foot,
+.resume-print[data-density="3"] .resume-print-foot {
+  column-gap: 5mm;
+}
+
+.resume-print[data-density="3"] {
+  font-size: 10pt;
+  line-height: 1.15;
+}
+
+.resume-print[data-density="3"] .resume-print-name {
+  font-size: 18pt;
+}
+
+.resume-print[data-density="3"] .resume-print-role,
+.resume-print[data-density="3"] .resume-print-block h2 {
+  font-size: 11pt;
+}
+
+.resume-print[data-density="3"] .resume-print-body,
+.resume-print[data-density="3"] .resume-print-line,
+.resume-print[data-density="3"] .resume-print-more,
+.resume-print[data-density="3"] .resume-print-skills li,
+.resume-print[data-density="3"] .resume-print-notes li {
+  font-size: 10pt;
+}
+
+/* 简介、当前经历、此前经历的行距比同页条目高约 20%。 */
+.resume-print .resume-print-lead .resume-print-body,
+.resume-print .resume-print-lead .resume-print-org,
+.resume-print .resume-print-prior .resume-print-body,
+.resume-print .resume-print-prior .resume-print-org {
+  line-height: var(--lh-story);
+}
+
+.resume-print .resume-print-lead h2 {
+  font-size: 14pt;
+}
+
+.resume-print .resume-print-lead .resume-print-job-head strong {
+  font-size: 12.5pt;
+}
+
+.resume-print .resume-print-lead .resume-print-org {
+  font-size: 10.5pt;
+}
+
+.resume-print .resume-print-edu,
+.resume-print .resume-print-notes-block,
+.resume-print[data-density] .resume-print-edu,
+.resume-print[data-density] .resume-print-notes-block {
+  margin-top: 0;
+}

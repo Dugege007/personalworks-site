@@ -1,0 +1,122 @@
+/* 摄影图墙：按列宽缩放、保持原比例，不裁切。
+   列数断点与 photoMasonryColumnCount 一致：至少两列。
+   900 及以下两列，1400 起四列，其间三列。一两项时仍为两列。
+   真正分列走最短列（.is-row）；column-count 只在没挂脚本时兜底。 */
+.photo-masonry {
+  --photo-masonry-gap: 14px;
+  column-count: 3;
+  column-gap: var(--photo-masonry-gap);
+}
+
+.photo-masonry[data-count="1"],
+.photo-masonry[data-count="2"] {
+  column-count: 2;
+}
+
+.photo-masonry-item,
+.photo-masonry .card,
+.photo-masonry .project-gallery-shot {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.photo-masonry .card {
+  min-height: 0;
+  clip-path: none;
+  overflow: hidden;
+  padding: 0 0 10px;
+}
+
+.photo-masonry .card-cover {
+  margin: 10px 10px 0;
+}
+
+.photo-masonry .card-body {
+  padding: 10px 10px 0;
+  gap: 4px;
+}
+
+.photo-masonry .card h2 {
+  margin: 0 0 4px;
+  line-height: 1.45;
+}
+
+.photo-masonry .card p {
+  line-height: 1.52;
+}
+
+.photo-masonry .card-cover,
+.photo-masonry .project-gallery-shot {
+  aspect-ratio: auto;
+  overflow: visible;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.photo-masonry .card-cover img {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.photo-masonry .card-cover img,
+.photo-masonry .project-gallery-shot img,
+.photo-masonry .project-gallery-shot video,
+.photo-masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 1400px) {
+  .photo-masonry:not([data-count="1"]):not([data-count="2"]) {
+    column-count: 4;
+  }
+}
+
+@media (max-width: 900px) {
+  .photo-masonry {
+    column-count: 2;
+  }
+}
+
+/* 最短列：子项按源顺序留在文档流外，再按列高绝对定位。 */
+.photo-masonry.is-row,
+.photo-masonry.is-row[data-count="1"],
+.photo-masonry.is-row[data-count="2"] {
+  position: relative;
+  display: block;
+  column-count: auto;
+}
+
+.photo-masonry.is-row .photo-masonry-item {
+  position: absolute;
+  margin: 0;
+  min-width: 0;
+}
+
+/* 失败且没有高度的格子不显示，避免叠在下一张上。占位高度已按 0 跳过。 */
+.photo-masonry.is-row .photo-masonry-item.is-load-failed {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.photo-masonry.is-row .card,
+.photo-masonry.is-row .project-gallery-shot {
+  margin: 0;
+}
+
+@media (min-width: 1400px) {
+  .photo-masonry.is-row:not([data-count="1"]):not([data-count="2"]) {
+    column-count: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .photo-masonry.is-row {
+    column-count: auto;
+  }
+}

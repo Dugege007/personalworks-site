@@ -1,0 +1,2294 @@
+{
+  "version": 2,
+  "notes": [
+    {
+      "folder": "20261105_205600",
+      "slug": "n-20261105-205600",
+      "title": "并查集——用近乎常数均摊的合并与查询维护连通分组",
+      "mainTitle": "并查集",
+      "subtitle": "用近乎常数均摊的合并与查询维护连通分组",
+      "date": "2026-11-05",
+      "createdAt": "2026-11-05 20:56:00",
+      "revisedAt": "2026-11-05 21:38:07",
+      "summary": "SEED=42：玩具0..9七次Union后3分量[0,1,2]/[3,4,5,6,7]/[8,9]，再Union(2,0)成环检测same=True/merged=False；链压缩前0→根9跳、压缩后1跳；产线n=48、边54、桥2 → 分量5规模[44,1,1,1,1]、最大故障域44，断桥后7分量[15,15,14,1,1,1,1]；12个别名8对同义 → 4组。",
+      "revisions": [
+        {
+          "at": "2026-11-05 21:38:07",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261105-205600/images/union_find_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "并查集",
+          "Union-Find",
+          "连通分量",
+          "路径压缩",
+          "数字孪生",
+          "队名归组"
+        ],
+        "displayName": "",
+        "description": "SEED=42：玩具0..9七次Union后3分量[0,1,2]/[3,4,5,6,7]/[8,9]，再Union(2,0)成环检测same=True/merged=False；链压缩前0→根9跳、压缩后1跳；产线n=48、边54、桥2 → 分量5规模[44,1,1,1,1]、最大故障域44，断桥后7分量[15,15,14,1,1,1,1]；12个别名8对同义 → 4组。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261105_205600/images/union_find_demo.png",
+          "objectKey": "notes/n-20261105-205600/images/union_find_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261104_205600",
+      "slug": "n-20261104-205600",
+      "title": "DBSCAN——用邻域密度把团块捞出来、把噪声点标掉",
+      "mainTitle": "DBSCAN",
+      "subtitle": "用邻域密度把团块捞出来、把噪声点标掉",
+      "date": "2026-11-04",
+      "createdAt": "2026-11-04 20:56:00",
+      "revisedAt": "2026-11-04 20:56:00",
+      "summary": "SEED=42：玩具 n=16、ε=1.0、MinPts=4，标签[0,0,0,0,0,0,1,1,1,1,1,1,-1,-1,-1,-1]，10核心／2边界／4噪声；产线 n=124、ε=1.8、MinPts=5 → 3簇规模[42,36,30]、噪声16、最大簇42；景观 n=106、ε=1.2、MinPts=4 → 3簇[38,32,22]、噪声14、最大簇38。",
+      "revisions": [
+        {
+          "at": "2026-11-04 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261104-205600/images/dbscan_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "DBSCAN",
+          "密度聚类",
+          "数据分析",
+          "数字孪生",
+          "产线热点",
+          "景观斑块"
+        ],
+        "displayName": "",
+        "description": "SEED=42：玩具 n=16、ε=1.0、MinPts=4，标签[0,0,0,0,0,0,1,1,1,1,1,1,-1,-1,-1,-1]，10核心／2边界／4噪声；产线 n=124、ε=1.8、MinPts=5 → 3簇规模[42,36,30]、噪声16、最大簇42；景观 n=106、ε=1.2、MinPts=4 → 3簇[38,32,22]、噪声14、最大簇38。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261104_205600/images/dbscan_demo.png",
+          "objectKey": "notes/n-20261104-205600/images/dbscan_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261103_205600",
+      "slug": "n-20261103-205600",
+      "title": "凸包（Andrew 单调链）——用左右扫描找出包住全部点的最小凸多边形",
+      "mainTitle": "凸包（Andrew 单调链）",
+      "subtitle": "用左右扫描找出包住全部点的最小凸多边形",
+      "date": "2026-11-03",
+      "createdAt": "2026-11-03 20:56:00",
+      "revisedAt": "2026-11-03 20:56:00",
+      "summary": "SEED=42：玩具 8 点排序下标[0,6,5,1,7,4,2,3]、下凸包弹5次／上凸包弹3次、h=6、鞋带面积3.35；景观 n=101、h=8、面积≈241.83、hull/bbox≈0.6189；工位 n=84、h=6、面积245.375、hull/bbox≈0.8520（矩形多占≈42.625）。",
+      "revisions": [
+        {
+          "at": "2026-11-03 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261103-205600/images/convex_hull_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "凸包",
+          "Andrew单调链",
+          "计算几何",
+          "景观测绘",
+          "数字孪生",
+          "碰撞粗检"
+        ],
+        "displayName": "",
+        "description": "SEED=42：玩具 8 点排序下标[0,6,5,1,7,4,2,3]、下凸包弹5次／上凸包弹3次、h=6、鞋带面积3.35；景观 n=101、h=8、面积≈241.83、hull/bbox≈0.6189；工位 n=84、h=6、面积245.375、hull/bbox≈0.8520（矩形多占≈42.625）。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261103_205600/images/convex_hull_demo.png",
+          "objectKey": "notes/n-20261103-205600/images/convex_hull_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261102_205600",
+      "slug": "n-20261102-205600",
+      "title": "凯利公式——按优势与赔率决定一次该押多少本金",
+      "mainTitle": "凯利公式",
+      "subtitle": "按优势与赔率决定一次该押多少本金",
+      "date": "2026-11-02",
+      "createdAt": "2026-11-02 20:56:00",
+      "revisedAt": "2026-11-02 20:56:00",
+      "summary": "SEED=42：玩具 p=0.55、b=1 → f*=0.10、半凯利 0.05；足球 p=0.48、decimal odds=2.30 → f*=0.08、本金 10000 半凯利注额 400；过估真 p=0.52 却按 0.60 下注时中位终值崩至约 1.29e-27。",
+      "revisions": [
+        {
+          "at": "2026-11-02 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261102-205600/images/kelly_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "凯利公式",
+          "Kelly",
+          "注额",
+          "足球",
+          "风控",
+          "蒙特卡洛"
+        ],
+        "displayName": "",
+        "description": "SEED=42：玩具 p=0.55、b=1 → f*=0.10、半凯利 0.05；足球 p=0.48、decimal odds=2.30 → f*=0.08、本金 10000 半凯利注额 400；过估真 p=0.52 却按 0.60 下注时中位终值崩至约 1.29e-27。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261102_205600/images/kelly_demo.png",
+          "objectKey": "notes/n-20261102-205600/images/kelly_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261101_205600",
+      "slug": "n-20261101-205600",
+      "title": "Ramer–Douglas–Peucker 折线简化——用容差 ε 砍掉几乎贴在端点连线上的中间点",
+      "mainTitle": "Ramer–Douglas–Peucker 折线简化",
+      "subtitle": "用容差 ε 砍掉几乎贴在端点连线上的中间点",
+      "date": "2026-11-01",
+      "createdAt": "2026-11-01 20:56:00",
+      "revisedAt": "2026-11-01 20:56:00",
+      "summary": "SEED=42、园路 120 点：ε=0.15→28 点（约 4.29×）最大残差≈0.145036；ε=0.50→7 点（约 17.14×）最大残差≈0.496344。玩具折线 ε=0.5 首次最远点下标 2，最终保留 [0,2,5]。",
+      "revisions": [
+        {
+          "at": "2026-11-01 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261101-205600/images/rdp_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "RDP",
+          "Douglas-Peucker",
+          "折线简化",
+          "GIS",
+          "景观",
+          "数字孪生"
+        ],
+        "displayName": "",
+        "description": "SEED=42、园路 120 点：ε=0.15→28 点（约 4.29×）最大残差≈0.145036；ε=0.50→7 点（约 17.14×）最大残差≈0.496344。玩具折线 ε=0.5 首次最远点下标 2，最终保留 [0,2,5]。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261101_205600/images/rdp_demo.png",
+          "objectKey": "notes/n-20261101-205600/images/rdp_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261031_205600",
+      "slug": "n-20261031-205600",
+      "title": "FABRIK 逆运动学——先从末端往根拽、再从根往末端推，把关节钉到目标",
+      "mainTitle": "FABRIK 逆运动学",
+      "subtitle": "先从末端往根拽、再从根往末端推，把关节钉到目标",
+      "date": "2026-10-31",
+      "createdAt": "2026-10-31 20:56:00",
+      "revisedAt": "2026-10-31 20:56:00",
+      "summary": "SEED=42、骨长[1.0,1.0,0.8,0.6]总长3.4：可达目标(2.2,1.5)初误差≈0.551219→终≈1.54e-7（6次迭代）；不可达(5.0,0)伸直，终端距目标=1.6。",
+      "revisions": [
+        {
+          "at": "2026-10-31 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261031-205600/images/fabrik_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "FABRIK",
+          "逆运动学",
+          "IK",
+          "数字孪生",
+          "Unity",
+          "机械臂"
+        ],
+        "displayName": "",
+        "description": "SEED=42、骨长[1.0,1.0,0.8,0.6]总长3.4：可达目标(2.2,1.5)初误差≈0.551219→终≈1.54e-7（6次迭代）；不可达(5.0,0)伸直，终端距目标=1.6。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261031_205600/images/fabrik_demo.png",
+          "objectKey": "notes/n-20261031-205600/images/fabrik_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261030_205600",
+      "slug": "n-20261030-205600",
+      "title": "最短列瀑布流——下一张卡片总是堆到当前最矮的那一列",
+      "mainTitle": "最短列瀑布流",
+      "subtitle": "下一张卡片总是堆到当前最矮的那一列",
+      "date": "2026-10-30",
+      "createdAt": "2026-10-30 20:56:00",
+      "revisedAt": "2026-10-30 20:56:00",
+      "summary": "SEED=42、30 张对照：3 列 height_spread round-robin≈338.82 vs 最短列≈111.93；4 列≈732.64 vs≈136.83；最短列顶边逆序对=0、Kendall τ=1.0。",
+      "revisions": [
+        {
+          "at": "2026-10-30 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261030-205600/images/shortest_column_masonry_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "瀑布流",
+          "Masonry",
+          "前端布局",
+          "最短列贪心",
+          "个人站"
+        ],
+        "displayName": "",
+        "description": "SEED=42、30 张对照：3 列 height_spread round-robin≈338.82 vs 最短列≈111.93；4 列≈732.64 vs≈136.83；最短列顶边逆序对=0、Kendall τ=1.0。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261030_205600/images/shortest_column_masonry_demo.png",
+          "objectKey": "notes/n-20261030-205600/images/shortest_column_masonry_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261029_205600",
+      "slug": "n-20261029-205600",
+      "title": "ICP 迭代最近点——把带噪声的扫描点云刚体拧回 CAD 坐标系",
+      "mainTitle": "ICP 迭代最近点",
+      "subtitle": "把带噪声的扫描点云刚体拧回 CAD 坐标系",
+      "date": "2026-10-29",
+      "createdAt": "2026-10-29 20:56:00",
+      "revisedAt": "2026-10-30 13:16:17",
+      "summary": "用点到点 ICP（SVD 刚体）核对 SEED=42 夹具轮廓：初 RMSE≈1.180533、终≈0.051577；前向角约 27.858°／平移约 (3.500,−1.995) 对真值 28°／(3.50,−2.00)，28 次迭代。",
+      "revisions": [
+        {
+          "at": "2026-10-29 20:56:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:16:17",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261029-205600/images/icp_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "ICP",
+          "点云配准",
+          "数字孪生",
+          "刚体变换",
+          "产线"
+        ],
+        "displayName": "",
+        "description": "用点到点 ICP（SVD 刚体）核对 SEED=42 夹具轮廓：初 RMSE≈1.180533、终≈0.051577；前向角约 27.858°／平移约 (3.500,−1.995) 对真值 28°／(3.50,−2.00)，28 次迭代。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261029_205600/images/icp_demo.png",
+          "objectKey": "notes/n-20261029-205600/images/icp_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261028_205600",
+      "slug": "n-20261028-205600",
+      "title": "DTW 动态时间规整——把长短不一的两条曲线掰到同一套节拍上再比距离",
+      "mainTitle": "DTW 动态时间规整",
+      "subtitle": "把长短不一的两条曲线掰到同一套节拍上再比距离",
+      "date": "2026-10-28",
+      "createdAt": "2026-10-28 20:56:00",
+      "revisedAt": "2026-10-30 13:16:43",
+      "summary": "用平方欧氏局部代价核对短序列 DTW=√12≈3.4641016151，并对照产线 80／95 点周期：DTW≈0.678 对截断欧氏≈7.072、重采样欧氏≈3.700。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:16:43",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261028-205600/images/dtw_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "DTW",
+          "动态时间规整",
+          "时间序列",
+          "数字孪生",
+          "产线"
+        ],
+        "displayName": "",
+        "description": "用平方欧氏局部代价核对短序列 DTW=√12≈3.4641016151，并对照产线 80／95 点周期：DTW≈0.678 对截断欧氏≈7.072、重采样欧氏≈3.700。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261028_205600/images/dtw_demo.png",
+          "objectKey": "notes/n-20261028-205600/images/dtw_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261027_205600",
+      "slug": "n-20261027-205600",
+      "title": "改进版 Perlin 噪声——把格子角点的梯度织成可复现的平滑程序化场",
+      "mainTitle": "改进版 Perlin 噪声",
+      "subtitle": "把格子角点的梯度织成可复现的平滑程序化场",
+      "date": "2026-10-27",
+      "createdAt": "2026-10-27 20:56:00",
+      "revisedAt": "2026-10-30 13:16:55",
+      "summary": "用 Ken Perlin 官方排列表核对 Improved Perlin 在 (0.5,0.5,0) 取值 −0.250000，并对照 64×64 高度图与白噪声的平滑差异及 4 octave fBm。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:16:55",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261027-205600/images/perlin_noise_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "Perlin噪声",
+          "程序化纹理",
+          "数字孪生",
+          "Unity",
+          "程序化生成"
+        ],
+        "displayName": "",
+        "description": "用 Ken Perlin 官方排列表核对 Improved Perlin 在 (0.5,0.5,0) 取值 −0.250000，并对照 64×64 高度图与白噪声的平滑差异及 4 octave fBm。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261027_205600/images/perlin_noise_demo.png",
+          "objectKey": "notes/n-20261027-205600/images/perlin_noise_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261027_010100",
+      "slug": "n-20261027-010100",
+      "title": "PLS_RTE 产线仿真平台——模块功能介绍",
+      "mainTitle": "PLS_RTE 产线仿真平台",
+      "subtitle": "模块功能介绍",
+      "date": "2026-10-27",
+      "createdAt": "2026-10-27 01:01:00",
+      "revisedAt": "2026-10-30 13:17:18",
+      "summary": "介绍自研产线仿真平台 ProdLineSim_RTE：Unity 三维客户端、DataForge3D 工艺主数据网页与 SimPy 离散事件内核如何用场景／回放契约协同，覆盖搭线、仿真、回放与 KPI／水位诊断。",
+      "revisions": [
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:17:10",
+          "summary": "更新标题",
+          "source": "manual"
+        },
+        {
+          "at": "2026-10-30 13:17:18",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261027-010100/images/arch_overall.webp",
+        "notes/n-20261027-010100/images/arch_contract.webp",
+        "notes/n-20261027-010100/images/main_ui.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "产线仿真",
+          "ProdLineSim",
+          "Unity",
+          "SimPy",
+          "数字孪生",
+          "离散事件仿真"
+        ],
+        "displayName": "",
+        "description": "介绍自研产线仿真平台 ProdLineSim_RTE：Unity 三维客户端、DataForge3D 工艺主数据网页与 SimPy 离散事件内核如何用场景／回放契约协同，覆盖搭线、仿真、回放与 KPI／水位诊断。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/arch_contract.png",
+          "objectKey": "notes/n-20261027-010100/images/arch_contract.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/arch_overall.png",
+          "objectKey": "notes/n-20261027-010100/images/arch_overall.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/arch_simpy.png",
+          "objectKey": "notes/n-20261027-010100/images/arch_simpy.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/conveyor_build_still.png",
+          "objectKey": "notes/n-20261027-010100/images/conveyor_build_still.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/device_panel.png",
+          "objectKey": "notes/n-20261027-010100/images/device_panel.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/fault_highlight.png",
+          "objectKey": "notes/n-20261027-010100/images/fault_highlight.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/inventory_cap.png",
+          "objectKey": "notes/n-20261027-010100/images/inventory_cap.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/kpi_manual.png",
+          "objectKey": "notes/n-20261027-010100/images/kpi_manual.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/kpi_oee.png",
+          "objectKey": "notes/n-20261027-010100/images/kpi_oee.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/kpi_throughput.png",
+          "objectKey": "notes/n-20261027-010100/images/kpi_throughput.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/main_ui.png",
+          "objectKey": "notes/n-20261027-010100/images/main_ui.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/navgraph_build_still.png",
+          "objectKey": "notes/n-20261027-010100/images/navgraph_build_still.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/navgraph_system.png",
+          "objectKey": "notes/n-20261027-010100/images/navgraph_system.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/playback_load.png",
+          "objectKey": "notes/n-20261027-010100/images/playback_load.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/product_flow.png",
+          "objectKey": "notes/n-20261027-010100/images/product_flow.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/scene_manager.png",
+          "objectKey": "notes/n-20261027-010100/images/scene_manager.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/transport_anim_still.png",
+          "objectKey": "notes/n-20261027-010100/images/transport_anim_still.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/transport_static.png",
+          "objectKey": "notes/n-20261027-010100/images/transport_static.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/web_base_data.png",
+          "objectKey": "notes/n-20261027-010100/images/web_base_data.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/web_device.png",
+          "objectKey": "notes/n-20261027-010100/images/web_device.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/web_output_dir.png",
+          "objectKey": "notes/n-20261027-010100/images/web_output_dir.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/web_process_still.png",
+          "objectKey": "notes/n-20261027-010100/images/web_process_still.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/web_route_tree.png",
+          "objectKey": "notes/n-20261027-010100/images/web_route_tree.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261027_010100/images/web_run_sim.png",
+          "objectKey": "notes/n-20261027-010100/images/web_run_sim.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261026_205600",
+      "slug": "n-20261026-205600",
+      "title": "匈牙利算法——把 n 个工位和 n 个任务配成总代价最小的一对一",
+      "mainTitle": "匈牙利算法",
+      "subtitle": "把 n 个工位和 n 个任务配成总代价最小的一对一",
+      "date": "2026-10-26",
+      "createdAt": "2026-10-26 20:56:00",
+      "revisedAt": "2026-10-30 13:18:30",
+      "summary": "用匈牙利／Kuhn–Munkres 核对 Wikipedia 3×3 最优代价 15 与产线 4×4 最优代价 28，并对照暴力枚举、贪心与随机基线。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:18:30",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261026-205600/images/hungarian_assignment_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "指派问题",
+          "匈牙利算法",
+          "数字孪生",
+          "调度",
+          "Kuhn-Munkres"
+        ],
+        "displayName": "",
+        "description": "用匈牙利／Kuhn–Munkres 核对 Wikipedia 3×3 最优代价 15 与产线 4×4 最优代价 28，并对照暴力枚举、贪心与随机基线。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261026_205600/images/hungarian_assignment_demo.png",
+          "objectKey": "notes/n-20261026-205600/images/hungarian_assignment_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261025_205600",
+      "slug": "n-20261025-205600",
+      "title": "Elo 评分——一场赛果如何把强弱差改写成下一次的期望胜率",
+      "mainTitle": "Elo 评分",
+      "subtitle": "一场赛果如何把强弱差改写成下一次的期望胜率",
+      "date": "2026-10-25",
+      "createdAt": "2026-10-25 20:56:00",
+      "revisedAt": "2026-11-05 15:15:00",
+      "summary": "用经典 Elo 期望得分与 K=32 更新核对 1600 对 1500 一场胜利后的分值变化，并演示足球小联赛轨迹与工位健康分类比。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-11-05 15:15:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261025-205600/images/elo_rating_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [],
+        "displayName": "",
+        "description": ""
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261025_205600/images/elo_rating_demo.png",
+          "objectKey": "notes/n-20261025-205600/images/elo_rating_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261024_205600",
+      "slug": "n-20261024-205600",
+      "title": "三次贝塞尔缓动——CSS cubic-bezier 如何把时间弯成「先慢后快再慢」",
+      "mainTitle": "三次贝塞尔缓动",
+      "subtitle": "CSS cubic-bezier 如何把时间弯成「先慢后快再慢」",
+      "date": "2026-10-24",
+      "createdAt": "2026-10-24 20:56:00",
+      "revisedAt": "2026-10-30 13:19:02",
+      "summary": "用 CSS 规范中的三次贝塞尔缓动对比线性插值，核对 ease-in-out 在四分之一时长处的进度差，并演示产线仪表盘数值动画。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:19:02",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261024-205600/images/cubic_bezier_easing_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "贝塞尔",
+          "CSS",
+          "前端动效",
+          "数字孪生"
+        ],
+        "displayName": "",
+        "description": "用 CSS 规范中的三次贝塞尔缓动对比线性插值，核对 ease-in-out 在四分之一时长处的进度差，并演示产线仪表盘数值动画。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261024_205600/images/cubic_bezier_easing_demo.png",
+          "objectKey": "notes/n-20261024-205600/images/cubic_bezier_easing_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261022_205600",
+      "slug": "n-20261022-205600",
+      "title": "离散 PID——用比例、积分、微分把一阶惯性对象拉到设定值",
+      "mainTitle": "离散 PID",
+      "subtitle": "用比例、积分、微分把一阶惯性对象拉到设定值",
+      "date": "2026-10-22",
+      "createdAt": "2026-10-22 20:56:00",
+      "revisedAt": "2026-10-30 13:19:13",
+      "summary": "在带纯滞后的一阶惯性对象上对比 P、PI、完整 PID 的阶跃响应，核对稳态误差、超调与调节时间。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:19:13",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261022-205600/images/pid_step_response_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "PID",
+          "控制",
+          "数字孪生",
+          "产线"
+        ],
+        "displayName": "",
+        "description": "在带纯滞后的一阶惯性对象上对比 P、PI、完整 PID 的阶跃响应，核对稳态误差、超调与调节时间。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261022_205600/images/pid_step_response_demo.png",
+          "objectKey": "notes/n-20261022-205600/images/pid_step_response_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261021_205600",
+      "slug": "n-20261021-205600",
+      "title": "RANSAC 点云标定——用随机抽样一致性从飞点里捞出真直线",
+      "mainTitle": "RANSAC 点云标定",
+      "subtitle": "用随机抽样一致性从飞点里捞出真直线",
+      "date": "2026-10-21",
+      "createdAt": "2026-10-21 20:56:00",
+      "revisedAt": "2026-10-30 13:19:52",
+      "summary": "用 RANSAC 在含约三分之一飞点的二维点集上拟合直线，并与普通最小二乘对照斜率与截距误差。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:19:52",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261021-205600/images/ransac_line_fit_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "RANSAC",
+          "鲁棒估计",
+          "点云标定",
+          "数字孪生"
+        ],
+        "displayName": "",
+        "description": "用 RANSAC 在含约三分之一飞点的二维点集上拟合直线，并与普通最小二乘对照斜率与截距误差。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261021_205600/images/ransac_line_fit_demo.png",
+          "objectKey": "notes/n-20261021-205600/images/ransac_line_fit_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261020_205600",
+      "slug": "n-20261020-205600",
+      "title": "粒子滤波——用一群假设应对多峰观测与非线性状态估计",
+      "mainTitle": "粒子滤波",
+      "subtitle": "用一群假设应对多峰观测与非线性状态估计",
+      "date": "2026-10-20",
+      "createdAt": "2026-10-20 20:56:00",
+      "revisedAt": "2026-10-30 13:20:04",
+      "summary": "用 SIR 粒子滤波在多径／离群测距下估计一维轨道位置，并与线性高斯卡尔曼对照 RMSE。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:04",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261020-205600/images/particle_filter_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "粒子滤波",
+          "序贯蒙特卡洛",
+          "状态估计",
+          "数字孪生",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用 SIR 粒子滤波在多径／离群测距下估计一维轨道位置，并与线性高斯卡尔曼对照 RMSE。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261020_205600/images/particle_filter_demo.png",
+          "objectKey": "notes/n-20261020-205600/images/particle_filter_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261019_205600",
+      "slug": "n-20261019-205600",
+      "title": "汤普森采样——用后验抽样做探索与利用的概率匹配",
+      "mainTitle": "汤普森采样",
+      "subtitle": "用后验抽样做探索与利用的概率匹配",
+      "date": "2026-10-19",
+      "createdAt": "2026-10-19 20:56:00",
+      "revisedAt": "2026-10-30 13:20:17",
+      "summary": "在 Bernoulli 多臂老虎机上用汤普森采样做后验概率匹配，并与 ε-greedy、UCB1 对照累计遗憾。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:17",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261019-205600/images/thompson_sampling_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "AI写作",
+          "算法"
+        ],
+        "displayName": "",
+        "description": ""
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261019_205600/images/thompson_sampling_demo.png",
+          "objectKey": "notes/n-20261019-205600/images/thompson_sampling_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261018_205600",
+      "slug": "n-20261018-205600",
+      "title": "快速傅里叶变换——从振动波形里抠出轴承故障频率",
+      "mainTitle": "快速傅里叶变换",
+      "subtitle": "从振动波形里抠出轴承故障频率",
+      "date": "2026-10-18",
+      "createdAt": "2026-10-18 20:56:00",
+      "revisedAt": "2026-10-30 13:20:24",
+      "summary": "用快速傅里叶变换把振动波形转到频域，对照轴承故障特征频率做简易诊断演示。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:24",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261018-205600/images/fft_vibration_fault_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "信号处理",
+          "FFT",
+          "预测性维护",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用快速傅里叶变换把振动波形转到频域，对照轴承故障特征频率做简易诊断演示。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261018_205600/images/fft_vibration_fault_demo.png",
+          "objectKey": "notes/n-20261018-205600/images/fft_vibration_fault_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261017_205600",
+      "slug": "n-20261017-205600",
+      "title": "有向距离场与球面追踪——只用一个距离函数画出三维零件",
+      "mainTitle": "有向距离场与球面追踪",
+      "subtitle": "只用一个距离函数画出三维零件",
+      "date": "2026-10-17",
+      "createdAt": "2026-10-17 20:56:00",
+      "revisedAt": "2026-10-30 13:20:35",
+      "summary": "介绍有向距离场与球面追踪：用单个距离函数完成渲染，并可复用到碰撞与间隙检查。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:35",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261017-205600/images/sdf_sphere_tracing_render.webp",
+        "notes/n-20261017-205600/images/sdf_sphere_tracing_2d.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "图形学",
+          "SDF",
+          "球面追踪",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "介绍有向距离场与球面追踪：用单个距离函数完成渲染，并可复用到碰撞与间隙检查。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261017_205600/images/sdf_sphere_tracing_2d.png",
+          "objectKey": "notes/n-20261017-205600/images/sdf_sphere_tracing_2d.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261017_205600/images/sdf_sphere_tracing_render.png",
+          "objectKey": "notes/n-20261017-205600/images/sdf_sphere_tracing_render.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261016_205600",
+      "slug": "n-20261016-205600",
+      "title": "Platt scaling——把分类分数收成可用概率",
+      "mainTitle": "Platt scaling",
+      "subtitle": "把分类分数收成可用概率",
+      "date": "2026-10-16",
+      "createdAt": "2026-10-16 20:56:00",
+      "revisedAt": "2026-10-30 13:20:42",
+      "summary": "用 sigmoid 形式的 Platt 标定把分类器分数校准成接近真实频率的概率，并给出可靠性图示例。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:42",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261016-205600/images/platt_scaling_reliability.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "概率标定",
+          "机器学习",
+          "Platt",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用 sigmoid 形式的 Platt 标定把分类器分数校准成接近真实频率的概率，并给出可靠性图示例。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261016_205600/images/platt_scaling_reliability.png",
+          "objectKey": "notes/n-20261016-205600/images/platt_scaling_reliability.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261015_205600",
+      "slug": "n-20261015-205600",
+      "title": "加法型 Holt–Winters——带趋势与季节的三次指数平滑",
+      "mainTitle": "加法型 Holt–Winters",
+      "subtitle": "带趋势与季节的三次指数平滑",
+      "date": "2026-10-15",
+      "createdAt": "2026-10-15 20:56:00",
+      "revisedAt": "2026-10-30 13:20:50",
+      "summary": "讲解加法型 Holt–Winters 三次指数平滑：在水平项之外加入趋势与季节，用于需求与产能形态预测。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:50",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261015-205600/images/holt_winters_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "时间序列",
+          "Holt-Winters",
+          "预测",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "讲解加法型 Holt–Winters 三次指数平滑：在水平项之外加入趋势与季节，用于需求与产能形态预测。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261015_205600/images/holt_winters_demo.png",
+          "objectKey": "notes/n-20261015-205600/images/holt_winters_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261014_205600",
+      "slug": "n-20261014-205600",
+      "title": "表格型 CUSUM——抓住过程均值的小幅持续偏移",
+      "mainTitle": "表格型 CUSUM",
+      "subtitle": "抓住过程均值的小幅持续偏移",
+      "date": "2026-10-14",
+      "createdAt": "2026-10-14 20:56:00",
+      "revisedAt": "2026-10-30 13:20:57",
+      "summary": "介绍表格型累积和控制图，说明如何对小而持续的均值阶跃比 Shewhart 更早报警。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:20:55",
+          "summary": "更新标题",
+          "source": "manual"
+        },
+        {
+          "at": "2026-10-30 13:20:56",
+          "summary": "更新标题",
+          "source": "manual"
+        },
+        {
+          "at": "2026-10-30 13:20:57",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261014-205600/images/cusum_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "统计过程控制",
+          "CUSUM",
+          "数字孪生",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "介绍表格型累积和控制图，说明如何对小而持续的均值阶跃比 Shewhart 更早报警。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261014_205600/images/cusum_demo.png",
+          "objectKey": "notes/n-20261014-205600/images/cusum_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261013_205600",
+      "slug": "n-20261013-205600",
+      "title": "单调双端队列——O(n) 求滑动窗口最大值和最小值",
+      "mainTitle": "单调双端队列",
+      "subtitle": "O(n) 求滑动窗口最大值和最小值",
+      "date": "2026-10-13",
+      "createdAt": "2026-10-13 20:56:00",
+      "revisedAt": "2026-10-30 13:21:06",
+      "summary": "讲解单调双端队列在滑动窗口最大／最小值问题上的 O(n) 解法，并联系传感器与行情窗口统计。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:21:06",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261013-205600/images/monotonic_deque_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "数据结构",
+          "滑动窗口",
+          "单调队列",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "讲解单调双端队列在滑动窗口最大／最小值问题上的 O(n) 解法，并联系传感器与行情窗口统计。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261013_205600/images/monotonic_deque_demo.png",
+          "objectKey": "notes/n-20261013-205600/images/monotonic_deque_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261012_205600",
+      "slug": "n-20261012-205600",
+      "title": "Little 定律与 M/M/1——产线工位拥堵、在制品与产能粗算",
+      "mainTitle": "Little 定律与 M/M/1",
+      "subtitle": "产线工位拥堵、在制品与产能粗算",
+      "date": "2026-10-12",
+      "createdAt": "2026-10-12 20:56:00",
+      "revisedAt": "2026-10-30 13:21:17",
+      "summary": "用 Little 定律与 M/M/1 排队模型粗算在制品、周期时间与工位拥堵，解释利用率接近满载时的排队暴涨。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:21:17",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261012-205600/images/littles_law_mm1_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "排队论",
+          "数字孪生",
+          "产线",
+          "产能",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用 Little 定律与 M/M/1 排队模型粗算在制品、周期时间与工位拥堵，解释利用率接近满载时的排队暴涨。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261012_205600/images/littles_law_mm1_demo.png",
+          "objectKey": "notes/n-20261012-205600/images/littles_law_mm1_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261011_205600",
+      "slug": "n-20261011-205600",
+      "title": "独立泊松比分模型（Maher 1982）——用攻防强度拆开足球比分概率",
+      "mainTitle": "独立泊松比分模型（Maher 1982）",
+      "subtitle": "用攻防强度拆开足球比分概率",
+      "date": "2026-10-11",
+      "createdAt": "2026-10-11 20:56:00",
+      "revisedAt": "2026-10-30 13:21:25",
+      "summary": "用独立泊松模型由攻防强度与主场优势估计进球期望，再汇总成比分矩阵与胜平负概率。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:21:25",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261011-205600/images/independent_poisson_football_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "足球预测",
+          "泊松分布",
+          "概率模型",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用独立泊松模型由攻防强度与主场优势估计进球期望，再汇总成比分矩阵与胜平负概率。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261011_205600/images/independent_poisson_football_demo.png",
+          "objectKey": "notes/n-20261011-205600/images/independent_poisson_football_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261009_205600",
+      "slug": "n-20261009-205600",
+      "title": "孤立森林（Isolation Forest）——用随机切分把异常「隔离」出来",
+      "mainTitle": "孤立森林（Isolation Forest）",
+      "subtitle": "用随机切分把异常「隔离」出来",
+      "date": "2026-10-09",
+      "createdAt": "2026-10-09 20:56:00",
+      "revisedAt": "2026-10-30 13:21:34",
+      "summary": "介绍无监督异常检测算法孤立森林：用随机轴对齐切分更快隔离稀疏离群点，并配合产线多传感器演示。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:21:34",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261009-205600/images/isolation_forest_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "机器学习",
+          "异常检测",
+          "孤立森林",
+          "数字孪生",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "介绍无监督异常检测算法孤立森林：用随机轴对齐切分更快隔离稀疏离群点，并配合产线多传感器演示。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261009_205600/images/isolation_forest_demo.png",
+          "objectKey": "notes/n-20261009-205600/images/isolation_forest_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261008_205600",
+      "slug": "n-20261008-205600",
+      "title": "卡尔曼滤波（一维）——传感器噪声下的状态估计与一步预测",
+      "mainTitle": "卡尔曼滤波（一维）",
+      "subtitle": "传感器噪声下的状态估计与一步预测",
+      "date": "2026-10-08",
+      "createdAt": "2026-10-08 20:56:00",
+      "revisedAt": "2026-10-30 13:21:41",
+      "summary": "用一维卡尔曼滤波把过程模型与带噪观测合成状态估计，并给出可跑示例与轨迹图。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:21:41",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261008-205600/images/kalman_1d.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "状态估计",
+          "卡尔曼滤波",
+          "数字孪生",
+          "传感器",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用一维卡尔曼滤波把过程模型与带噪观测合成状态估计，并给出可跑示例与轨迹图。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261008_205600/images/kalman_1d.png",
+          "objectKey": "notes/n-20261008-205600/images/kalman_1d.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261008_120000",
+      "slug": "n-20261008-120000",
+      "title": "MAPF 路径规划——多台 AGV 一起找路，还不能撞车",
+      "mainTitle": "MAPF 路径规划",
+      "subtitle": "多台 AGV 一起找路，还不能撞车",
+      "date": "2026-10-08",
+      "createdAt": "2026-10-08 12:00:00",
+      "revisedAt": "2026-10-30 13:21:56",
+      "summary": "从单车 A* 升级到多智能体路径规划（MAPF），拆解冲突搜索（CBS）的高低两层，并用窄廊换位例子说明让路代价。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:21:56",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "路径规划",
+          "MAPF",
+          "CBS",
+          "数字孪生",
+          "AGV",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "从单车 A* 升级到多智能体路径规划（MAPF），拆解冲突搜索（CBS）的高低两层，并用窄廊换位例子说明让路代价。"
+      },
+      "images": []
+    },
+    {
+      "folder": "20261007_205600",
+      "slug": "n-20261007-205600",
+      "title": "A* 寻路——一边算走了多远，一边估还剩多远",
+      "mainTitle": "A* 寻路",
+      "subtitle": "一边算走了多远，一边估还剩多远",
+      "date": "2026-10-07",
+      "createdAt": "2026-10-07 20:56:00",
+      "revisedAt": "2026-10-30 13:22:04",
+      "summary": "讲解 A* 寻路的 g、h、f 代价与启发函数，并用车间 AGV 栅格示例说明实现要点。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:22:04",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "路径规划",
+          "A*",
+          "数字孪生",
+          "AGV",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "讲解 A* 寻路的 g、h、f 代价与启发函数，并用车间 AGV 栅格示例说明实现要点。"
+      },
+      "images": []
+    },
+    {
+      "folder": "20261007_015206",
+      "slug": "n-20261007-015206",
+      "title": "指数加权移动平均（EWMA）控制图——产线传感器时序的早期异常察觉",
+      "mainTitle": "指数加权移动平均（EWMA）控制图",
+      "subtitle": "产线传感器时序的早期异常察觉",
+      "date": "2026-10-07",
+      "createdAt": "2026-10-07 01:52:06",
+      "revisedAt": "2026-10-30 13:22:13",
+      "summary": "用指数加权移动平均控制图监控产线传感器的缓慢漂移，并说明如何对预测残差做在线告警。适合数字孪生与统计过程控制场景。",
+      "revisions": [
+        {
+          "at": "2026-10-29 10:30:00",
+          "summary": "",
+          "source": "publish"
+        },
+        {
+          "at": "2026-10-30 13:15:01",
+          "summary": "内容已更新。",
+          "source": "assistant"
+        },
+        {
+          "at": "2026-10-30 13:22:13",
+          "summary": "更新标题",
+          "source": "manual"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "统计过程控制",
+          "数字孪生",
+          "时序",
+          "异常检测",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "用指数加权移动平均控制图监控产线传感器的缓慢漂移，并说明如何对预测残差做在线告警。适合数字孪生与统计过程控制场景。"
+      },
+      "images": []
+    },
+    {
+      "folder": "20261005_021341",
+      "slug": "n-20261005-021341",
+      "title": "测试",
+      "mainTitle": "测试",
+      "subtitle": "",
+      "date": "2026-10-05",
+      "createdAt": "2026-10-05 02:13:41",
+      "revisedAt": "2026-10-05 04:10:11",
+      "summary": "",
+      "revisions": [
+        {
+          "at": "2026-10-05 04:10:11",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [],
+      "body": {
+        "stars": 0,
+        "tags": [],
+        "displayName": "",
+        "description": ""
+      },
+      "images": []
+    },
+    {
+      "folder": "20261110_205600",
+      "slug": "n-20261110-205600",
+      "title": "威布尔分析——用失效时间估计设备寿命和故障概率",
+      "mainTitle": "威布尔分析",
+      "subtitle": "用失效时间估计设备寿命和故障概率",
+      "date": "2026-11-10",
+      "createdAt": "2026-11-10 20:56:00",
+      "revisedAt": "2026-11-10 20:56:00",
+      "summary": "SEED=42：产线n=40、定时截尾T=1500h，失效26、右截尾14；MLE β̂=2.472、η̂=1429.4h、B10=575.1h（真值β=2.2、η=1600、B10=575.3h）；只对失效取平均924.5h，低估真平均1417.0h。玩具n=12完全样本[265,282,294,529,1023,1044,1187,1205,1528,1544,1551,1768]，MLE β̂=2.013、η̂=1147.5h、B10=375.3h（真值β=2、η=1000、B10=324.6h）；R(1800|1500)真值0.6517、估计0.5266。",
+      "revisions": [
+        {
+          "at": "2026-11-10 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261110-205600/images/weibull_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "威布尔",
+          "Weibull",
+          "可靠性",
+          "寿命分析",
+          "右截尾",
+          "数字孪生",
+          "故障预测"
+        ],
+        "displayName": "",
+        "description": "SEED=42：产线n=40、定时截尾T=1500h，失效26、右截尾14；MLE β̂=2.472、η̂=1429.4h、B10=575.1h（真值β=2.2、η=1600、B10=575.3h）；只对失效取平均924.5h，低估真平均1417.0h。玩具n=12完全样本[265,282,294,529,1023,1044,1187,1205,1528,1544,1551,1768]，MLE β̂=2.013、η̂=1147.5h、B10=375.3h（真值β=2、η=1000、B10=324.6h）；R(1800|1500)真值0.6517、估计0.5266。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261110_205600/images/weibull_demo.png",
+          "objectKey": "notes/n-20261110-205600/images/weibull_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261112_205600",
+      "slug": "n-20261112-205600",
+      "title": "Voronoi 图——按到最近站点的距离把平面划成服务区",
+      "mainTitle": "Voronoi 图",
+      "subtitle": "按到最近站点的距离把平面划成服务区",
+      "date": "2026-11-12",
+      "createdAt": "2026-11-12 20:56:00",
+      "revisedAt": "2026-11-12 20:56:00",
+      "summary": "SEED=42：玩具五点A(2,2),B(8,2),C(2,8),D(8,8),E(5,5)，窗[0,10]²；E单元顶点(2,5)/(5,2)/(8,5)/(5,8)面积18，四角各20.5，合计100；Q1(3,3)属A、d=1.414214，Q3(3.5,3.5)在A–E垂直平分线上、到A与E均为2.121320。车间40m×24m、8工位，W0最大211.4761 m²、W1最小85.7318 m²；AGV(12.40,9.70)属W2、d=5.5835 m；W0停用后面积由W4/W5/W6吸收（+48.1230/+70.6013/+92.7518），最大改为W5的213.9756 m²，AGV仍属W2。5对5球场105m×68m，主队3632.0577 m²（50.87%）、客队3507.9423 m²（49.13%），最大格H-LB 982.7429 m²（13.76%），A-ST 438.6607 m²（6.14%）；球(44,36)距H-CB为4.4721 m。",
+      "revisions": [
+        {
+          "at": "2026-11-12 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261112-205600/images/voronoi_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "Voronoi",
+          "泰森多边形",
+          "计算几何",
+          "服务区",
+          "数字孪生",
+          "场地控制"
+        ],
+        "displayName": "",
+        "description": "SEED=42：玩具五点A(2,2),B(8,2),C(2,8),D(8,8),E(5,5)，窗[0,10]²；E单元顶点(2,5)/(5,2)/(8,5)/(5,8)面积18，四角各20.5，合计100；Q1(3,3)属A、d=1.414214，Q3(3.5,3.5)在A–E垂直平分线上、到A与E均为2.121320。车间40m×24m、8工位，W0最大211.4761 m²、W1最小85.7318 m²；AGV(12.40,9.70)属W2、d=5.5835 m；W0停用后面积由W4/W5/W6吸收（+48.1230/+70.6013/+92.7518），最大改为W5的213.9756 m²，AGV仍属W2。5对5球场105m×68m，主队3632.0577 m²（50.87%）、客队3507.9423 m²（49.13%），最大格H-LB 982.7429 m²（13.76%），A-ST 438.6607 m²（6.14%）；球(44,36)距H-CB为4.4721 m。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261112_205600/images/voronoi_demo.png",
+          "objectKey": "notes/n-20261112-205600/images/voronoi_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261117_205600",
+      "slug": "n-20261117-205600",
+      "title": "Marching Cubes——从规则网格的标量场抽出等值面网格",
+      "mainTitle": "Marching Cubes",
+      "subtitle": "从规则网格的标量场抽出等值面网格",
+      "date": "2026-11-17",
+      "createdAt": "2026-11-17 20:56:00",
+      "revisedAt": "2026-11-17 20:56:00",
+      "summary": "玩具 3×3 网格中心 1.0、边中 0.2、四角 0.0，等值 0.5，菱形顶点 (1,0.375)/(0.375,1)/(1,1.625)/(1.625,1)，面积 0.78125，周长 2.5√2=3.535534；Q1(1,1) 在内、Q2(0.2,0.2) 在外。鞍点单元格角值 1.0/0.0/0.8/0.0，鞍值 4/9≈0.444444，等值 0.5 取高点分离连法，交点 (0.5,0)/(1,0.625)/(0.625,1)/(0,0.5)。车间 40m×24m、步长 0.5m，A(8,8)=50.0°C、B(28,14)=44.000001°C，36°C 两块热区面积 53.232410/25.378571 m²，周长合计 43.762120 m；通道(12,8)=36.572605°C 在 A 区内，AGV(18,11)=22.378919°C 在区外。单位球区间[-1.2,1.2]³每边 24 格，3608 个三角形，面积 12.514171，相对 4π=12.566371 偏低 0.4154%，最大半径偏差 0.001247。",
+      "revisions": [
+        {
+          "at": "2026-11-17 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261117-205600/images/marching_cubes_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "Marching Cubes",
+          "移动立方体",
+          "等值面",
+          "Marching Squares",
+          "数字孪生",
+          "计算机图形学",
+          "Unity"
+        ],
+        "displayName": "",
+        "description": "玩具 3×3 网格中心 1.0、边中 0.2、四角 0.0，等值 0.5，菱形顶点 (1,0.375)/(0.375,1)/(1,1.625)/(1.625,1)，面积 0.78125，周长 2.5√2=3.535534；Q1(1,1) 在内、Q2(0.2,0.2) 在外。鞍点单元格角值 1.0/0.0/0.8/0.0，鞍值 4/9≈0.444444，等值 0.5 取高点分离连法，交点 (0.5,0)/(1,0.625)/(0.625,1)/(0,0.5)。车间 40m×24m、步长 0.5m，A(8,8)=50.0°C、B(28,14)=44.000001°C，36°C 两块热区面积 53.232410/25.378571 m²，周长合计 43.762120 m；通道(12,8)=36.572605°C 在 A 区内，AGV(18,11)=22.378919°C 在区外。单位球区间[-1.2,1.2]³每边 24 格，3608 个三角形，面积 12.514171，相对 4π=12.566371 偏低 0.4154%，最大半径偏差 0.001247。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261117_205600/images/marching_cubes_demo.png",
+          "objectKey": "notes/n-20261117-205600/images/marching_cubes_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261119_205600",
+      "slug": "n-20261119-205600",
+      "title": "最大流最小割——用最短增广路算出网络的最大吞吐和最小割",
+      "mainTitle": "最大流最小割",
+      "subtitle": "用最短增广路算出网络的最大吞吐和最小割",
+      "date": "2026-11-19",
+      "createdAt": "2026-11-19 20:56:00",
+      "revisedAt": "2026-11-19 20:56:00",
+      "summary": "玩具六节点：s→A/B 各 8，A→C/D 为 3/2，B→C/D 为 2/3，C/D→t 各 8；按邻居顺序 s,A,B,C,D,t 做 Edmonds-Karp，四次增广 s→A→C→t +3、s→A→D→t +2、s→B→C→t +2、s→B→D→t +3，最大流 10；唯一最小割为 A→C/A→D/B→C/B→D，容量 3+2+2+3=10，源侧 {s,A,B}；边流 s→A、s→B 各 5/8，中间四边走满，C→t、D→t 各 5/8。钻石网络两侧容量 100、中间边 1，最短增广路 2 次达到最大流 200，总走中间长路则增广 200 次。车间投料（件/小时）：原料库→下料/机加 20/16，下料→焊接/喷涂 10/9，机加→焊接/喷涂 8/7，焊接/喷涂→装配 11/10，装配→发运口 30；最大流 21，唯一最小割为进入装配的两条边 11+10=21。割边之一扩容 4 后最大流升至 25；装配→发运口或原料库→下料扩容 4 后仍为 21。喷涂停机后最大流 11，焊接停机后 10。",
+      "revisions": [
+        {
+          "at": "2026-11-19 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261119-205600/images/maxflow_mincut_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "最大流",
+          "最小割",
+          "Edmonds-Karp",
+          "Ford-Fulkerson",
+          "网络流",
+          "数字孪生",
+          "产线吞吐"
+        ],
+        "displayName": "",
+        "description": "玩具六节点：s→A/B 各 8，A→C/D 为 3/2，B→C/D 为 2/3，C/D→t 各 8；按邻居顺序 s,A,B,C,D,t 做 Edmonds-Karp，四次增广 s→A→C→t +3、s→A→D→t +2、s→B→C→t +2、s→B→D→t +3，最大流 10；唯一最小割为 A→C/A→D/B→C/B→D，容量 3+2+2+3=10，源侧 {s,A,B}；边流 s→A、s→B 各 5/8，中间四边走满，C→t、D→t 各 5/8。钻石网络两侧容量 100、中间边 1，最短增广路 2 次达到最大流 200，总走中间长路则增广 200 次。车间投料（件/小时）：原料库→下料/机加 20/16，下料→焊接/喷涂 10/9，机加→焊接/喷涂 8/7，焊接/喷涂→装配 11/10，装配→发运口 30；最大流 21，唯一最小割为进入装配的两条边 11+10=21。割边之一扩容 4 后最大流升至 25；装配→发运口或原料库→下料扩容 4 后仍为 21。喷涂停机后最大流 11，焊接停机后 10。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261119_205600/images/maxflow_mincut_demo.png",
+          "objectKey": "notes/n-20261119-205600/images/maxflow_mincut_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261124_205600",
+      "slug": "n-20261124-205600",
+      "title": "球面线性插值——沿大圆弧按恒定角速度过渡两个朝向",
+      "mainTitle": "球面线性插值",
+      "subtitle": "沿大圆弧按恒定角速度过渡两个朝向",
+      "date": "2026-11-24",
+      "createdAt": "2026-11-24 20:56:00",
+      "revisedAt": "2026-11-24 20:56:00",
+      "summary": "巡检车朝向 10°→350°，夹角 20°：Slerp 在 t=1/4、1/2、3/4 处为 5°、0°、355°；把 10 与 350 当实数线性插值则得 95°、180°、265°。单位四元数 (w,x,y,z) 从恒等 (1,0,0,0) 到绕 Z 轴转 120° 的 (1/2, 0, 0, √3/2)，夹角 60°；t=1/3 时 Slerp 为 (cos 20°, 0, 0, sin 20°)≈(0.9396926208, 0, 0, 0.3420201433)，转角 40°；Nlerp 为 (5√7/14, 0, 0, √21/14)≈(0.9449111825, 0, 0, 0.3273268354)，转角 2 arctan(√3/5)≈38.213211°；t=1/2 时两者都是 60°。终点写成 −q1 且不取反，t=1/2 转角为 −120°；取反后为 +60°。车间 40 m×24 m，相机 (20.00, 8.00, 6.00)，工位 A(8.00, 8.00, 1.20)、B(32.00, 16.00, 1.20)，视线夹角约 128.004739°，到 A 距离 12√29/5≈12.924396 m，到 B 为 15.2 m；t=1/2 时 Slerp 俯仰 −51.614860°，与 z=1.20 m 交于 (19.029055, 11.676352, 1.20)；方位角与俯仰角分别线性插值时中点俯仰 −20.104945°，交于 (16.200029, 20.550453, 1.20)。",
+      "revisions": [
+        {
+          "at": "2026-11-24 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261124-205600/images/slerp_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "球面线性插值",
+          "Slerp",
+          "四元数",
+          "姿态插值",
+          "Unity",
+          "Three.js",
+          "数字孪生",
+          "相机动画"
+        ],
+        "displayName": "",
+        "description": "巡检车朝向 10°→350°，夹角 20°：Slerp 在 t=1/4、1/2、3/4 处为 5°、0°、355°；把 10 与 350 当实数线性插值则得 95°、180°、265°。单位四元数 (w,x,y,z) 从恒等 (1,0,0,0) 到绕 Z 轴转 120° 的 (1/2, 0, 0, √3/2)，夹角 60°；t=1/3 时 Slerp 为 (cos 20°, 0, 0, sin 20°)≈(0.9396926208, 0, 0, 0.3420201433)，转角 40°；Nlerp 为 (5√7/14, 0, 0, √21/14)≈(0.9449111825, 0, 0, 0.3273268354)，转角 2 arctan(√3/5)≈38.213211°；t=1/2 时两者都是 60°。终点写成 −q1 且不取反，t=1/2 转角为 −120°；取反后为 +60°。车间 40 m×24 m，相机 (20.00, 8.00, 6.00)，工位 A(8.00, 8.00, 1.20)、B(32.00, 16.00, 1.20)，视线夹角约 128.004739°，到 A 距离 12√29/5≈12.924396 m，到 B 为 15.2 m；t=1/2 时 Slerp 俯仰 −51.614860°，与 z=1.20 m 交于 (19.029055, 11.676352, 1.20)；方位角与俯仰角分别线性插值时中点俯仰 −20.104945°，交于 (16.200029, 20.550453, 1.20)。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261124_205600/images/slerp_demo.png",
+          "objectKey": "notes/n-20261124-205600/images/slerp_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261126_205600",
+      "slug": "n-20261126-205600",
+      "title": "主成分分析——把相关的多路测量压成少数正交方向，并用残差发现结构变化",
+      "mainTitle": "主成分分析",
+      "subtitle": "把相关的多路测量压成少数正交方向，并用残差发现结构变化",
+      "date": "2026-11-26",
+      "createdAt": "2026-11-26 20:56:00",
+      "revisedAt": "2026-11-26 20:56:00",
+      "summary": "四个已中心化平面点 (3, 1)、(1, 3)、(−3, −1)、(−1, −3) 的样本协方差特征值为 32/3 与 8/3，第一主成分沿 y=x，解释 80% 的方差；(3, 1) 的得分是 2√2 与 √2，只用第一主成分重建得到 (2, 2)，残差 (1, −1)，残差平方和为 2。装配工位演示随机种子 42、训练 400 条，四个传感器标准化后第一主成分载荷约为 (0.501659, 0.502006, 0.494014, 0.502273)，解释 97.7806% 的方差。保留该成分监控：Hotelling T² 的 99% 上限是 6.715563，Jackson–Mudholkar 的 SPE 上限是 0.465043。负荷因子上移 3.20 的 100 条中，T² 超限 84 条、SPE 超限 0 条；只把振动有效值抬高 1.00 mm/s 的 100 条中，T² 超限 4 条、SPE 超限 100 条。训练期振动单侧 99% 上限 2.676641 mm/s 下，两段分别有 87 条和 89 条超限。",
+      "revisions": [
+        {
+          "at": "2026-11-26 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261126-205600/images/pca_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "主成分分析",
+          "PCA",
+          "统计过程监控",
+          "数字孪生",
+          "Hotelling T2",
+          "SPE"
+        ],
+        "displayName": "",
+        "description": "四个已中心化平面点 (3, 1)、(1, 3)、(−3, −1)、(−1, −3) 的样本协方差特征值为 32/3 与 8/3，第一主成分沿 y=x，解释 80% 的方差；(3, 1) 的得分是 2√2 与 √2，只用第一主成分重建得到 (2, 2)，残差 (1, −1)，残差平方和为 2。装配工位演示随机种子 42、训练 400 条，四个传感器标准化后第一主成分载荷约为 (0.501659, 0.502006, 0.494014, 0.502273)，解释 97.7806% 的方差。保留该成分监控：Hotelling T² 的 99% 上限是 6.715563，Jackson–Mudholkar 的 SPE 上限是 0.465043。负荷因子上移 3.20 的 100 条中，T² 超限 84 条、SPE 超限 0 条；只把振动有效值抬高 1.00 mm/s 的 100 条中，T² 超限 4 条、SPE 超限 100 条。训练期振动单侧 99% 上限 2.676641 mm/s 下，两段分别有 87 条和 89 条超限。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261126_205600/images/pca_demo.png",
+          "objectKey": "notes/n-20261126-205600/images/pca_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261201_205600",
+      "slug": "n-20261201-205600",
+      "title": "跳点搜索——在均匀代价网格上只展开跳点，把对称的中间格子从开放列表里拿掉",
+      "mainTitle": "跳点搜索",
+      "subtitle": "在均匀代价网格上只展开跳点，把对称的中间格子从开放列表里拿掉",
+      "date": "2026-12-01",
+      "createdAt": "2026-12-01 20:56:00",
+      "revisedAt": "2026-12-01 20:56:00",
+      "summary": "九行五列的玩具网格，墙在 (3, 1)、(3, 2)、(3, 3)，从 (0, 0) 到 (8, 2) 的最短路代价是 6+2√2≈8.828427；A* 展开 12 格，跳点搜索展开 5 个跳点，开放列表共进 7 个节点。二十行十五列的空地从一角到对角，代价是 5+14√2≈24.798990，A* 展开 79 格，跳点搜索只展开 3 个。车间地面 40 m×24 m，按 0.5 m 划成 80×48 格，可走 2594 格、障碍 1246 格；从 (2, 18) 到 (77, 6) 的最短路代价是 63+15√2≈84.213203 格，合 42.106602 m，共 78 步。A* 展开 812 格、生成 1574 个节点，跳点搜索展开 27 个跳点、生成 41 个节点。32×20 的顶视角房间从 (3, 3) 到 (28, 16)，代价是 18+12√2≈34.970563，A* 展开 242 格，跳点搜索展开 17 个跳点。",
+      "revisions": [
+        {
+          "at": "2026-12-01 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261201-205600/images/jps_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "跳点搜索",
+          "JPS",
+          "A*",
+          "路径规划",
+          "数字孪生",
+          "AGV",
+          "游戏寻路"
+        ],
+        "displayName": "",
+        "description": "九行五列的玩具网格，墙在 (3, 1)、(3, 2)、(3, 3)，从 (0, 0) 到 (8, 2) 的最短路代价是 6+2√2≈8.828427；A* 展开 12 格，跳点搜索展开 5 个跳点，开放列表共进 7 个节点。二十行十五列的空地从一角到对角，代价是 5+14√2≈24.798990，A* 展开 79 格，跳点搜索只展开 3 个。车间地面 40 m×24 m，按 0.5 m 划成 80×48 格，可走 2594 格、障碍 1246 格；从 (2, 18) 到 (77, 6) 的最短路代价是 63+15√2≈84.213203 格，合 42.106602 m，共 78 步。A* 展开 812 格、生成 1574 个节点，跳点搜索展开 27 个跳点、生成 41 个节点。32×20 的顶视角房间从 (3, 3) 到 (28, 16)，代价是 18+12√2≈34.970563，A* 展开 242 格，跳点搜索展开 17 个跳点。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261201_205600/images/jps_demo.png",
+          "objectKey": "notes/n-20261201-205600/images/jps_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "folder": "20261203_205600",
+      "slug": "n-20261203-205600",
+      "title": "关键路径法——用最早与最晚时间找出决定工期的零时差链条",
+      "mainTitle": "关键路径法",
+      "subtitle": "用最早与最晚时间找出决定工期的零时差链条",
+      "date": "2026-12-03",
+      "createdAt": "2026-12-03 20:56:00",
+      "revisedAt": "2026-12-03 20:56:00",
+      "summary": "六工序装配单元有三条路径，长度分别是 22、19 和 18 分钟；关键路径是 A–B–D–F，工期 22 分钟。来料复核的总时差是 3 分钟，自由时差是 0；记录归档的总时差和自由时差都是 3 分钟。六道工序时间之和是 33 分钟，单独最长的工序是 8 分钟。十一道工序的机加工单元工期 50 分钟，两条关键路径是 A–C–E–G–I–J–K 与 B–D–E–G–I–J–K；去毛刺清洗只剩 1 分钟时差，它延误 3 分钟后工期变成 52 分钟。把精加工缩短 2 分钟，工期只少到 49 分钟；把两条关键路径共用的粗加工缩短 2 分钟，工期少到 48 分钟。庭院铺装与种植工期 13 天，关键路径是 A–B–C–D–K；种植延误 1 天不推迟交工但会多出一条关键路径，延误 2 天则交工变成 14 天。",
+      "revisions": [
+        {
+          "at": "2026-12-03 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261203-205600/images/cpm_demo.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "关键路径法",
+          "CPM",
+          "网络计划",
+          "数字孪生",
+          "排程",
+          "前导图"
+        ],
+        "displayName": "",
+        "description": "六工序装配单元有三条路径，长度分别是 22、19 和 18 分钟；关键路径是 A–B–D–F，工期 22 分钟。来料复核的总时差是 3 分钟，自由时差是 0；记录归档的总时差和自由时差都是 3 分钟。六道工序时间之和是 33 分钟，单独最长的工序是 8 分钟。十一道工序的机加工单元工期 50 分钟，两条关键路径是 A–C–E–G–I–J–K 与 B–D–E–G–I–J–K；去毛刺清洗只剩 1 分钟时差，它延误 3 分钟后工期变成 52 分钟。把精加工缩短 2 分钟，工期只少到 49 分钟；把两条关键路径共用的粗加工缩短 2 分钟，工期少到 48 分钟。庭院铺装与种植工期 13 天，关键路径是 A–B–C–D–K；种植延误 1 天不推迟交工但会多出一条关键路径，延误 2 天则交工变成 14 天。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261203_205600/images/cpm_demo.png",
+          "objectKey": "notes/n-20261203-205600/images/cpm_demo.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
+    }
+  ]
+}
