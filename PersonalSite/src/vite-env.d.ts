@@ -9,6 +9,7 @@ interface ImportMeta {
 }
 
 interface SiteBootGate {
+  readonly signal: AbortSignal;
   mark: (progress: number) => void;
   ready: () => void;
 }

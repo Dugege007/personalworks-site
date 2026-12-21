@@ -1,224 +1,102 @@
-const FIND_MS = 2500;
-const MEDIA_MS = 20000;
-const PAGE_MEDIA_MS = 30000;
-const BOOT_PREVIEW_MS = 4500;
-const MEDIA_PROGRESS_FLOOR = 0.75;
-const MEDIA_PROGRESS_SPAN = 0.23;
+type BootMedia = HTMLImageElement | HTMLVideoElement;
 
 /**
- * 进站闸放到 100% 前，先等主栏里已挂上的图和视频都就绪。
+ * 首次布局后只取一次主图。明确指定的封面在屏外时，筛选区本身就是首屏。
+ * 不预取懒加载图片，也不在后续布局或轮换时追加等待项。
  */
-export function releaseSiteBootWhenFirstScreenReady() {
-  const holdPreview =
-    import.meta.env.DEV && new URLSearchParams(window.location.search).has("boot");
-  const startedAt = performance.now();
-
-  void (async () => {
-    await waitFrames(2);
-    await waitUntilPageMediaSettled();
-    if (holdPreview) {
-      const remain = BOOT_PREVIEW_MS - (performance.now() - startedAt);
-      if (remain > 0) {
-        await sleep(remain);
-      }
+function firstScreenMedia(main: Element): BootMedia | undefined {
+  const marked = main.querySelectorAll<BootMedia>("img[data-boot-first], video[data-boot-first]");
+  const candidates = marked.length ? marked : main.querySelectorAll<BootMedia>("img, video");
+  for (const media of candidates) {
+    const poster = media instanceof HTMLVideoElement && media.poster;
+    if (!media.currentSrc && !media.getAttribute("src") && !poster) {
+      continue;
     }
-    window.__siteBoot?.ready();
-  })();
+    const rect = media.getBoundingClientRect();
+    if (
+      rect.width <= 0 || rect.height <= 0 ||
+      rect.bottom <= 0 || rect.top >= window.innerHeight ||
+      rect.right <= 0 || rect.left >= window.innerWidth
+    ) {
+      continue;
+    }
+    const style = getComputedStyle(media);
+    if (style.visibility === "visible" && style.opacity !== "0") {
+      return media;
+    }
+  }
 }
 
-/**
- * 进站闸仍在时不开始页内轮换，避免未进页就切图。
- */
-export function whenSiteBootReleased(): Promise<void> {
-  if (!document.documentElement.hasAttribute("data-boot")) {
-    return Promise.resolve();
+/** 只等已展示的图片。视频封面没有独立的 load 事件，单独解码该封面即可。 */
+function waitForCover(media: BootMedia, gate: SiteBootGate) {
+  const { signal, ready } = gate;
+  let image: HTMLImageElement;
+  if (media instanceof HTMLImageElement) {
+    image = media;
+  } else if (media.poster) {
+    image = new Image();
+    image.src = media.poster;
+  } else {
+    // 页面视频默认只预载元数据，不为进站强制播放。
+    if (media.readyState >= HTMLMediaElement.HAVE_METADATA || media.error) {
+      ready();
+      return;
+    }
+    for (const event of ["loadedmetadata", "error", "abort"]) {
+      media.addEventListener(event, ready, { once: true, signal });
+    }
+    return;
   }
-  return new Promise((resolve) => {
-    const observer = new MutationObserver(() => {
-      if (!document.documentElement.hasAttribute("data-boot")) {
-        observer.disconnect();
-        resolve();
-      }
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-boot"],
-    });
-  });
-}
 
-function queryAllMainMedia(): Array<HTMLImageElement | HTMLVideoElement> {
-  const main = document.querySelector("main");
-  if (!main) {
-    return [];
-  }
-  return [...main.querySelectorAll("img, video")].filter(isUsableMedia);
-}
-
-function isUsableMedia(node: Element | null): node is HTMLImageElement | HTMLVideoElement {
-  if (node instanceof HTMLImageElement) {
-    return Boolean(node.currentSrc || node.getAttribute("src"));
-  }
-  if (node instanceof HTMLVideoElement) {
-    return Boolean(node.currentSrc || node.getAttribute("src") || node.poster);
-  }
-  return false;
-}
-
-function isMediaSettled(el: HTMLImageElement | HTMLVideoElement) {
-  if (el instanceof HTMLImageElement) {
-    return el.complete;
-  }
-  if (el.poster) {
-    return true;
-  }
-  return el.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA;
-}
-
-function waitForPageMain(): Promise<void> {
-  const ready = () => {
-    const main = document.querySelector("main");
-    return Boolean(main && main.childElementCount > 0);
+  const decoded = () => {
+    if (!signal.aborted) ready();
   };
-  if (ready()) {
-    return Promise.resolve();
+  const decode = () => {
+    if (image.naturalWidth > 0 && typeof image.decode === "function") {
+      void image.decode().then(decoded, decoded);
+    } else {
+      ready();
+    }
+  };
+  if (image.complete) {
+    decode();
+  } else {
+    image.addEventListener("load", decode, { once: true, signal });
+    image.addEventListener("error", ready, { once: true, signal });
+    image.addEventListener("abort", ready, { once: true, signal });
   }
-  const root = document.getElementById("root") ?? document.body;
-  return new Promise((resolve) => {
-    const finish = () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
-      resolve();
-    };
-    const observer = new MutationObserver(() => {
-      if (ready()) {
-        finish();
-      }
-    });
-    observer.observe(root, { childList: true, subtree: true });
-    const timer = window.setTimeout(finish, FIND_MS);
-  });
 }
 
-function markMediaProgress(done: number, total: number) {
-  const safeTotal = Math.max(total, 1);
-  window.__siteBoot?.mark(MEDIA_PROGRESS_FLOOR + MEDIA_PROGRESS_SPAN * (done / safeTotal));
-}
+export function releaseSiteBootWhenFirstScreenReady() {
+  const gate = window.__siteBoot;
+  if (!gate) return;
 
-/**
- * 等主栏里已挂上的图和视频都就绪，读数按完成比例走，不在中途封顶。
- */
-async function waitUntilPageMediaSettled() {
-  await waitForPageMain();
-  await waitFrames(3);
-  const deadline = performance.now() + PAGE_MEDIA_MS;
-  const waited = new Set<HTMLImageElement | HTMLVideoElement>();
-  while (performance.now() < deadline) {
-    const list = queryAllMainMedia();
-    if (list.length === 0) {
+  let frame = 0;
+  const findMain = () => {
+    const main = document.querySelector("main");
+    if (!main?.firstElementChild) {
+      frame = requestAnimationFrame(findMain);
       return;
     }
-    markMediaProgress(list.filter(isMediaSettled).length, list.length);
-    await Promise.all(
-      list.map(async (el) => {
-        if (waited.has(el)) {
-          return;
-        }
-        waited.add(el);
-        await waitForMedia(el);
-        const now = queryAllMainMedia();
-        markMediaProgress(now.filter(isMediaSettled).length, now.length);
-      }),
-    );
-    await waitFrames(2);
-    const again = queryAllMainMedia();
-    if (again.length > 0 && again.every(isMediaSettled)) {
-      window.__siteBoot?.mark(0.98);
-      return;
-    }
-  }
-}
-
-/**
- * 等该媒体下载并解码；失败或超时也放行，避免闸卡死。
- */
-function waitForMedia(el: HTMLImageElement | HTMLVideoElement): Promise<void> {
-  return Promise.race([settleMedia(el), sleep(MEDIA_MS)]);
-}
-
-async function settleMedia(el: HTMLImageElement | HTMLVideoElement) {
-  if (el instanceof HTMLImageElement) {
-    if (el.naturalWidth > 0) {
-      if (typeof el.decode === "function") {
-        await el.decode().catch(() => undefined);
-      }
-      return;
-    }
-    const src = el.currentSrc || el.src;
-    if (el.loading === "lazy") {
-      await waitForImageSrc(src);
-    }
-    if (el.naturalWidth === 0 && !el.complete) {
-      await once(el, "load", "error");
-    }
-    if (typeof el.decode === "function" && el.naturalWidth > 0) {
-      await el.decode().catch(() => undefined);
-    }
-    return;
-  }
-  if (el.poster) {
-    await waitForImageSrc(el.poster);
-    return;
-  }
-  if (el.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-    return;
-  }
-  await once(el, "loadeddata", "error");
-}
-
-function waitForImageSrc(src: string): Promise<void> {
-  if (!src) {
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => {
-    const img = new Image();
-    const done = () => resolve();
-    img.onload = done;
-    img.onerror = done;
-    img.src = src;
-    if (img.complete && img.naturalWidth > 0) {
-      done();
-    }
-  });
-}
-
-function once(el: EventTarget, ok: string, fail: string): Promise<void> {
-  return new Promise((resolve) => {
-    const done = () => {
-      el.removeEventListener(ok, done);
-      el.removeEventListener(fail, done);
-      resolve();
-    };
-    el.addEventListener(ok, done);
-    el.addEventListener(fail, done);
-  });
-}
-
-function waitFrames(count: number): Promise<void> {
-  return new Promise((resolve) => {
-    const step = (left: number) => {
-      if (left <= 0) {
-        resolve();
+    frame = requestAnimationFrame(() => {
+      const cover = firstScreenMedia(main);
+      if (!cover) {
+        gate.ready();
         return;
       }
-      requestAnimationFrame(() => step(left - 1));
-    };
-    step(count);
-  });
+      gate.mark(0.75);
+      waitForCover(cover, gate);
+    });
+  };
+  frame = requestAnimationFrame(findMain);
+  gate.signal.addEventListener("abort", () => cancelAnimationFrame(frame), { once: true });
 }
 
-function sleep(ms: number): Promise<void> {
+/** 退出动画结束或达到总时限后，才允许页内轮换开表。 */
+export function whenSiteBootReleased(): Promise<void> {
+  const gate = window.__siteBoot;
+  if (!gate) return Promise.resolve();
   return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
+    gate.signal.addEventListener("abort", () => resolve(), { once: true });
   });
 }

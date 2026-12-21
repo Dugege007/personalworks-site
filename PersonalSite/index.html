@@ -44,12 +44,22 @@
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@500;600;700&family=Outfit:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
     <style>
       /* 进站闸：须写在首包内。令牌未到前不能读 tokens.css。z=90，高于灯箱 80 / 颗粒 40 / 顶栏 34。 */
       html { background: #e8eaed; }
       html[data-skin="strata"] { background: #0b0d10; }
       html[data-boot="on"] { overflow: hidden; }
+      #boot-retry { display: none; }
+      html:not([data-boot]) #root:empty + #boot-retry {
+        display: block;
+        padding: 12vh 8vw;
+        color: #16181c;
+      }
+      html[data-skin="strata"] #boot-retry { color: #e8e6e1; }
+      #boot-retry a { color: inherit; text-decoration: underline; }
 
       .boot-gate {
         --boot-bg: #e8eaed;
@@ -272,6 +282,7 @@
       </div>
     </div>
     <div id="root"></div>
+    <p id="boot-retry" role="status">页面尚未载入。<a href="">重新加载</a></p>
     <script>
       (function () {
         var gate = document.getElementById("boot-gate");
@@ -292,9 +303,13 @@
         var exiting = false;
         var lastLive = -1;
         var startedAt = performance.now();
+        var preview = "%DEV%" === "true" && new URLSearchParams(location.search).has("boot");
+        var previewUntil = preview ? startedAt + 4500 : 0;
+        var controller = new AbortController();
         var raf = 0;
+        var exitTimer = 0;
+        var obs;
         var waitCopy = skin === "strata" ? "档案正在展开" : "底片正在显现";
-        var slowCopy = skin === "strata" ? "线路较慢，档案仍在展开" : "线路较慢，底片仍在显现";
 
         if (skin === "strata") {
           if (zhEl) zhEl.textContent = "层境";
@@ -303,6 +318,23 @@
         if (statusEl) statusEl.textContent = waitCopy;
 
         document.documentElement.setAttribute("data-boot", "on");
+
+        // 从导航起计，模块、字体、媒体和退出动画共用时限。主包未执行也能撤罩。
+        var deadline = preview ? previewUntil + 1500 : 2900;
+        var timeout = window.setTimeout(release, Math.max(0, deadline - performance.now()));
+
+        function release() {
+          if (controller.signal.aborted) return;
+          window.clearTimeout(timeout);
+          window.clearTimeout(exitTimer);
+          window.clearTimeout(fontTimer);
+          cancelAnimationFrame(raf);
+          if (obs) obs.disconnect();
+          gate.remove();
+          document.documentElement.removeAttribute("data-boot");
+          delete window.__siteBoot;
+          controller.abort();
+        }
 
         function setTarget(next) {
           if (next > 1) next = 1;
@@ -338,14 +370,17 @@
         }
 
         function tick(now) {
-          if (!finished) {
+          var closing = finished && now >= previewUntil;
+          if (closing) {
+            setTarget(1);
+          } else {
             var creep = bootCreep(now - startedAt);
             if (creep > target) target = creep;
           }
-          shown += (target - shown) * (finished ? 0.2 : 0.12);
+          shown += (target - shown) * (closing ? 0.2 : 0.12);
           if (Math.abs(target - shown) < 0.001) shown = target;
           render(shown);
-          if (finished && shown >= 0.995) {
+          if (closing && shown >= 0.995) {
             exit();
             return;
           }
@@ -359,22 +394,19 @@
           render(1);
           if (liveEl) liveEl.textContent = "页面已载入";
           var hold = reduce ? 0 : Math.max(0, 280 - (performance.now() - startedAt));
-          window.setTimeout(function () {
+          exitTimer = window.setTimeout(function () {
             gate.classList.add("is-out");
-            window.setTimeout(function () {
-              if (gate.parentNode) gate.parentNode.removeChild(gate);
-              document.documentElement.removeAttribute("data-boot");
-            }, reduce ? 200 : 720);
+            exitTimer = window.setTimeout(release, reduce ? 200 : 720);
           }, hold);
         }
 
         window.__siteBoot = {
+          signal: controller.signal,
           mark: function (progress) {
             setTarget(progress);
           },
           ready: function () {
             finished = true;
-            setTarget(1);
           },
         };
 
@@ -383,12 +415,12 @@
         document.addEventListener("readystatechange", function () {
           if (document.readyState === "interactive") setTarget(0.32);
           if (document.readyState === "complete") setTarget(0.52);
-        });
+        }, { signal: controller.signal });
 
         if (typeof PerformanceObserver === "function") {
           try {
             var seen = 0;
-            var obs = new PerformanceObserver(function (list) {
+            obs = new PerformanceObserver(function (list) {
               list.getEntries().forEach(function () {
                 seen += 1;
                 setTarget(Math.min(0.68, 0.22 + seen * 0.04));
@@ -399,38 +431,21 @@
         }
 
         var tickStarted = false;
+        var fontTimer = window.setTimeout(startTick, 1200);
         function startTick() {
-          if (tickStarted) return;
+          if (tickStarted || controller.signal.aborted) return;
           tickStarted = true;
+          window.clearTimeout(fontTimer);
           if (numWrap) numWrap.classList.add("is-font");
           render(shown);
           raf = requestAnimationFrame(tick);
         }
 
-        function whenNumFontReady(done) {
-          var fallback = window.setTimeout(done, 1200);
-          if (!document.fonts || !document.fonts.load) {
-            window.clearTimeout(fallback);
-            done();
-            return;
-          }
-          document.fonts.load('500 5.25rem "IBM Plex Mono"').then(
-            function () {
-              window.clearTimeout(fallback);
-              done();
-            },
-            function () {
-              window.clearTimeout(fallback);
-              done();
-            }
-          );
+        if (document.fonts && document.fonts.load) {
+          document.fonts.load('500 5.25rem "IBM Plex Mono"').then(startTick, startTick);
+        } else {
+          startTick();
         }
-
-        whenNumFontReady(startTick);
-
-        window.setTimeout(function () {
-          if (!finished && statusEl) statusEl.textContent = slowCopy;
-        }, 10000);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
