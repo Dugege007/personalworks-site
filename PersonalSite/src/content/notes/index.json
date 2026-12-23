@@ -2520,6 +2520,65 @@
           "hidden": false
         }
       ]
+    },
+    {
+      "folder": "20261222_205600",
+      "slug": "n-20261222-205600",
+      "title": "GARCH(1,1)——用昨天的残差平方和昨天的条件方差递推条件方差，估计随时间变化的波动率，并让多步预测回到长期水平",
+      "mainTitle": "GARCH(1,1)",
+      "subtitle": "用昨天的残差平方和昨天的条件方差递推条件方差，估计随时间变化的波动率，并让多步预测回到长期水平",
+      "date": "2026-12-22",
+      "createdAt": "2026-12-22 20:56:00",
+      "revisedAt": "2026-12-22 20:56:00",
+      "summary": "一条按 GARCH(1,1) 模拟的 2000 个交易日日收益率，样本标准差是 1.150%，估计出的条件波动率最低 0.660%、最高 3.074%。极大似然估计得到 ω = 0.024437、α = 0.074954、β = 0.905509，持续性 0.980463，无条件波动率 1.118%，半衰期 35.13 个交易日。样本外 500 天的一步预测中，预测方差与真实条件方差的均方误差，GARCH(1,1) 是 0.0032，EWMA（λ = 0.94）是 0.0242，常数样本方差是 0.3853。从条件波动率最高的第 994 天出发，一步预测波动率是 2.934%，第 250 步是 1.142%，而 EWMA 的多步预测停在 2.930%。样本外 99% 风险价值阈值的超出次数，GARCH(1,1) 是 5 次，EWMA 是 4 次，样本标准差是 7 次，预期为 5 次。",
+      "revisions": [
+        {
+          "at": "2026-12-22 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261222-205600/images/garch_returns_volatility.webp",
+        "notes/n-20261222-205600/images/garch_forecast_var.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "GARCH",
+          "波动率",
+          "条件方差",
+          "时间序列",
+          "风险管理",
+          "风险价值",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "一条按 GARCH(1,1) 模拟的 2000 个交易日日收益率，样本标准差是 1.150%，估计出的条件波动率最低 0.660%、最高 3.074%。极大似然估计得到 ω = 0.024437、α = 0.074954、β = 0.905509，持续性 0.980463，无条件波动率 1.118%，半衰期 35.13 个交易日。样本外 500 天的一步预测中，预测方差与真实条件方差的均方误差，GARCH(1,1) 是 0.0032，EWMA（λ = 0.94）是 0.0242，常数样本方差是 0.3853。从条件波动率最高的第 994 天出发，一步预测波动率是 2.934%，第 250 步是 1.142%，而 EWMA 的多步预测停在 2.930%。样本外 99% 风险价值阈值的超出次数，GARCH(1,1) 是 5 次，EWMA 是 4 次，样本标准差是 7 次，预期为 5 次。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261222_205600/images/garch_forecast_var.png",
+          "objectKey": "notes/n-20261222-205600/images/garch_forecast_var.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261222_205600/images/garch_returns_volatility.png",
+          "objectKey": "notes/n-20261222-205600/images/garch_returns_volatility.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
     }
   ]
 }
