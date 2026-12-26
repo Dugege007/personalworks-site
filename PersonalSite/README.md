@@ -50,6 +50,12 @@ npm run dev
 | `npm run deploy` | 按本机 `.env.deploy` 构建并发布 |
 | 双击 `deploy.bat` | 同上；窗口里输入 `Y` 后开始，结束时停住 |
 
+### 首轮素材与当前引用
+
+`npm test` 用固定样例检查首轮选片、授权和成片规格，并按当前作品、游戏和首页的引用核对媒体台账，含视频封面。已撤下的对象不能再引用，台账中保留的对象允许不展示。测试无需私有批次或中转站原片。发布前仍须核对实际文件。
+
+复核首轮历史时，在本目录执行 `node tests/initialProjects.audit.mjs "<首轮工作区根目录>"`。该目录须包含同一时期的 `工具/站点媒体生命周期/batches/initial-projects.json`、`作品中转站` 和 `PersonalSite/src/content`。命令只读核对原片、成片字节数和当时的内容引用，发现差异时返回非零退出码。用今天的目录对照旧清单时，素材迁移或页面换图也会产生差异。
+
 ## 发布
 
 复制 `.env.deploy.example` 为 `.env.deploy`，在本机填写服务器和对象存储。`.env.deploy` 不进 Git。未填写时不要执行发布。
