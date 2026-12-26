@@ -319,16 +319,23 @@
 
 .note-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
 .note-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 20px;
   border: 1px solid var(--line);
   background: var(--surface);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.note-card,
+.note-intro {
+  overflow-wrap: anywhere;
 }
 
 .note-card h2 {
@@ -349,6 +356,12 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 8px;
+}
+
+.note-previews img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
 }
 
 .note-previews-detail {
@@ -502,6 +515,44 @@
 .filter-count {
   color: var(--muted);
   font-size: 13px;
+}
+
+.note-filters .filter-toolbar {
+  margin: 0 0 12px;
+}
+
+.note-filters .filter-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.note-tag-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.note-tag-toggle::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+}
+
+.note-tag-toggle[aria-expanded="true"]::after {
+  transform: translateY(0.12em) rotate(225deg);
+}
+
+.note-filters button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
 }
 
 .filter-sort-wrap {
@@ -848,6 +899,12 @@ button.filter-sort-arrow:hover {
   padding-bottom: calc(100dvh - var(--header-h) - 32px);
 }
 
+/* 目录异步出现后，窄屏从普通文流切到纵向 flex，正文仍按阅读栏宽度排版。 */
+.note-sheet > .archive-body {
+  width: 100%;
+  min-width: 0;
+}
+
 .note-sheet:has(.note-toc) {
   display: grid;
   grid-template-columns: minmax(0, 42em) minmax(12em, 16em);
@@ -866,7 +923,6 @@ button.filter-sort-arrow:hover {
   grid-column: 1;
   grid-row: 2;
   max-width: none;
-  min-width: 0;
 }
 
 .note-sheet:has(.note-toc) > .note-toc-slot {

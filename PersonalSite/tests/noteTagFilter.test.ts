@@ -56,6 +56,17 @@ test("单标签只保留带该词的篇目", () => {
   );
 });
 
+test("自由标签 untagged 与无标签可以分别显示和取消", () => {
+  const values = noteTagFacetValues([{ tags: ["untagged"] }, {}]);
+  assert.deepEqual(values, ["untagged", noteUntaggedKey]);
+  assert.notEqual(values[0], values[1]);
+
+  const params = new URLSearchParams("tag=untagged&untagged=1");
+  assert.deepEqual(selectedNoteTagFacets(parseNoteTagQuery(params)), values);
+  assert.equal(toggleNoteTagParam(params, "untagged").toString(), "untagged=1");
+  assert.equal(toggleNoteTagParam(params, noteUntaggedKey).toString(), "tag=untagged");
+});
+
 test("多标签按交集筛选", () => {
   assert.deepEqual(
     filterNotesByTags(notes, { ...emptyQuery, tags: ["算法", "路径规划"] }).map((item) => item.slug),

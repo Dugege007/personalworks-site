@@ -2,7 +2,7 @@
 
 本目录是站点工程（React + Vite + TypeScript）。仓库根在上一级：这里是网页，旁边是维护工具和中转站目录骨架。
 
-访客默认看到显影 DEVELOP，也可换成层境 STRATA。界面语言默认中文，可切英文。
+访客默认看到显影 DEVELOP，也可换成层境 STRATA。界面语言默认中文，可切英文。站点变更见[更新日志](CHANGELOG.md)。
 
 ## 本机预览
 
@@ -46,6 +46,7 @@ npm run dev
 | `npm run dev` | 本地预览 |
 | `npm test` | 跑 `tests/` 下的测试 |
 | `npm run build` | 产出 `dist/` |
+| `node --experimental-strip-types --test tests/notes.browser.mjs` | 构建后检查心得筛选和两套皮肤下的窄屏阅读，使用 Playwright Chromium 或本机 Chrome |
 | `npm run preview` | 预览打包结果 |
 | `npm run deploy` | 按本机 `.env.deploy` 构建并发布 |
 | 双击 `deploy.bat` | 同上；窗口里输入 `Y` 后开始，结束时停住 |

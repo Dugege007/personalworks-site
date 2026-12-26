@@ -1,5 +1,5 @@
-/** 筛选语义标识。只出现在查询参数与筛选项，不得写入内容层。 */
-export const noteUntaggedKey = "untagged";
+/** 自由标签会剔除空串，用它作“无标签”的内部选项，避免与 tag=untagged 同名。 */
+export const noteUntaggedKey = "";
 
 /** 筛选项上「无标签」的可见文案。 */
 export const noteUntaggedLabel = "无标签";
