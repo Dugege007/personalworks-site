@@ -2638,6 +2638,64 @@
           "hidden": false
         }
       ]
+    },
+    {
+      "folder": "20261229_205600",
+      "slug": "n-20261229-205600",
+      "title": "视锥剔除——用六个平面和包围盒的正顶点去掉视锥外的物体，并看出它不会去掉被挡住的物体",
+      "mainTitle": "视锥剔除",
+      "subtitle": "用六个平面和包围盒的正顶点去掉视锥外的物体，并看出它不会去掉被挡住的物体",
+      "date": "2026-12-29",
+      "createdAt": "2026-12-29 20:56:00",
+      "revisedAt": "2026-12-29 20:56:00",
+      "summary": "玩具视锥里六个轴对齐包围盒的判定是：A 完全在内，D 和 E 与视锥相交，B、C、F 完全在外。盒子 E 跨过右平面，右平面正顶点的有符号距离是 0.989949 米，负顶点是 −0.424264 米。车间场景的 48 个包围盒里，完全在内 13 个，相交 16 个，完全在外 19 个，留下 29 个，剔除比例约为 39.58%。正顶点判定共计算 491 次点到平面的距离，八个角点的判定在提前停止时计算 2040 次，两者类别相同。留下的 29 个包围盒中，有 15 台机床的 27 个抽样点全部被隔墙挡住，视锥剔除不会因为遮挡去掉它们。场景为设定尺寸，不是真实车间测量。",
+      "revisions": [
+        {
+          "at": "2026-12-29 20:56:00",
+          "summary": "",
+          "source": "publish"
+        }
+      ],
+      "draft": false,
+      "hidden": false,
+      "previewObjects": [
+        "notes/n-20261229-205600/images/frustum_toy_boxes.webp",
+        "notes/n-20261229-205600/images/frustum_workshop.webp"
+      ],
+      "body": {
+        "stars": 0,
+        "tags": [
+          "算法",
+          "视锥剔除",
+          "包围盒",
+          "三维可视化",
+          "数字孪生",
+          "前端视觉",
+          "AI写作"
+        ],
+        "displayName": "",
+        "description": "玩具视锥里六个轴对齐包围盒的判定是：A 完全在内，D 和 E 与视锥相交，B、C、F 完全在外。盒子 E 跨过右平面，右平面正顶点的有符号距离是 0.989949 米，负顶点是 −0.424264 米。车间场景的 48 个包围盒里，完全在内 13 个，相交 16 个，完全在外 19 个，留下 29 个，剔除比例约为 39.58%。正顶点判定共计算 491 次点到平面的距离，八个角点的判定在提前停止时计算 2040 次，两者类别相同。留下的 29 个包围盒中，有 15 台机床的 27 个抽样点全部被隔墙挡住，视锥剔除不会因为遮挡去掉它们。场景为设定尺寸，不是真实车间测量。"
+      },
+      "images": [
+        {
+          "stageRel": "心得（notes）/20261229_205600/images/frustum_toy_boxes.png",
+          "objectKey": "notes/n-20261229-205600/images/frustum_toy_boxes.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        },
+        {
+          "stageRel": "心得（notes）/20261229_205600/images/frustum_workshop.png",
+          "objectKey": "notes/n-20261229-205600/images/frustum_workshop.webp",
+          "stars": 0,
+          "tags": [],
+          "displayName": "",
+          "description": "",
+          "hidden": false
+        }
+      ]
     }
   ]
 }
